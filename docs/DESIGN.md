@@ -203,21 +203,24 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 6. 不声明 `dsh.bundle`。README 首行写明「这不是插件」。
 7. 文件名随意，连扩展名都不要求。`index.json` 只是输入框里的示例。这一点对照本机安装的 DSH 0.2.2-rc.5 代码确认过。
 8. 地址一旦用上就别改。改名等于换了一个索引源。
+9. 推荐是收藏的子集。只写进文档，不做脚本检查。加插件先收藏，再决定要不要推荐。
 
 ## 7. 现有插件归类
 
 两个清单都锁定版本，每个插件只列一个版本。归类已按此落地，还可以调整。
 
+收藏是全集，共 16 个。推荐是其中实际在用的 8 个，同一段在两个文件里各有一份。
+
 | 清单 | 插件 | 固定版本 | 来源 |
 | --- | --- | --- | --- |
-| 推荐 | dshmarket | 1.84.1 | npm |
-| 推荐 | billion-context | 0.1.216 | npm |
-| 推荐 | dsh-context | 0.87.1 | npm（npm 上最新是 0.87.2） |
-| 推荐 | dsh-prompt | 0.4.41 | npm |
-| 推荐 | dsh-plugin-zn-agent-client | 0.3.0 | git，我自己的仓库 |
-| 推荐 | dsh-better-sidebar | 0.33.0 | npm |
-| 推荐 | dsh-herdr | 0.1.0 | git |
-| 推荐 | @michengai/dsh-btw | 1.4.3 | npm |
+| 推荐、收藏 | dshmarket | 1.84.1 | npm |
+| 推荐、收藏 | billion-context | 0.1.216 | npm |
+| 推荐、收藏 | dsh-context | 0.87.1 | npm（npm 上最新是 0.87.2） |
+| 推荐、收藏 | dsh-prompt | 0.4.41 | npm |
+| 推荐、收藏 | dsh-plugin-zn-agent-client | 0.3.0 | git，我自己的仓库 |
+| 推荐、收藏 | dsh-better-sidebar | 0.33.0 | npm |
+| 推荐、收藏 | dsh-herdr | 0.1.0 | git |
+| 推荐、收藏 | @michengai/dsh-btw | 1.4.3 | npm |
 | 收藏 | @michengai/dsh-skills-manager | 1.5.5 | npm |
 | 收藏 | @michengai/dsh-archive-manager | 1.5.0 | npm |
 | 收藏 | @getnote/dsh-plugin | 0.2.0 | npm |
@@ -250,6 +253,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 建仓 `bluesky8318/dsh-workbench-me`，公开，`main` 分支。本地克隆在工作区目录下，和其它仓库并列。
 - 首个提交 `c38baf1`：两个索引、16 个说明页、2 个配置片段、`INDEX-FORMAT.md`、`dsh-settings.patch.yml`。随后加入 README 和本文。
 - 网页版：去掉 `.nojekyll` 和跳转页 `index.html`，加 `_config.yml`，交给 Pages 自带的 Jekyll 渲染。
+- 收藏清单改成全集：两个清单去重后合并进 `favorites.json`，共 16 个，推荐的那几个排在前面。推荐清单没动。约定「推荐是收藏的子集」，只写进文档。
 - Pages：Deploy from a branch，`main` 的根目录，证书已签发。随后打开了「Enforce HTTPS」，站内回首页的链接才是 https。
 
 验证过什么：

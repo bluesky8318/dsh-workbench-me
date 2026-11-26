@@ -48,6 +48,8 @@ jsDelivr 是镜像，有缓存，提交后最迟 12 小时生效（响应头 `s-
 
 两个清单都锁定版本：每个插件只列一个版本，DSH 卡片推荐的就是它。想升级，改 JSON 里的 `version` 和 `publishTimestamp`。
 
+**收藏是全集，推荐是子集。** 进了「我的推荐」的插件，一定也在「我的收藏」里；反过来不要求。这条只靠文档约束，仓库里没有脚本检查。
+
 ### 我的推荐（`indexes/picks.json`）
 
 | 插件 | 固定版本 | 它做什么 | 推荐配置 |
@@ -65,6 +67,14 @@ jsDelivr 是镜像，有缓存，提交后最迟 12 小时生效（响应头 `s-
 
 | 插件 | 固定版本 | 它做什么 | 推荐配置 |
 | --- | --- | --- | --- |
+| [dshmarket](plugin-notes/dshmarket/) | 1.84.1 | 可视化插件市场 | 无 |
+| [billion-context](plugin-notes/billion-context/) | 0.1.216 | 上下文压缩 | 无 |
+| [dsh-context](plugin-notes/dsh-context/) | 0.87.1 | 上下文面板 | 无 |
+| [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
+| [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.3.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
+| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.33.0 | 更好的侧栏 | 无 |
+| [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
+| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.3 | 旁问 | 无 |
 | [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.5 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
 | [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.5.0 | 会话归档管理 | 无 |
 | [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.2.0 | 得到大脑笔记 | 无 |
@@ -111,10 +121,11 @@ DSH 会读的只有 `indexes/` 下的两个 JSON。其余都是给人看的。
 
 ## 怎么加一个插件
 
-1. 打开 `indexes/picks.json` 或 `favorites.json`，在 `plugins` 数组末尾加一段。模板见 [`docs/INDEX-FORMAT.md`](docs/INDEX-FORMAT.md)。
-2. 新建 `plugin-notes/<包名>/README.md`，把索引里的 `homepage` 指向它。目录名就是包名，带作用域的也要写全。
-3. 有推荐配置，就在同目录加 `config.patch.yml`，并给索引里的插件加上 `has-config` 标签。
-4. 提交。网页版由 GitHub Pages 自动渲染，不用额外操作。等缓存过期，DSH 里就能看到。
+1. 打开 `indexes/favorites.json`，在 `plugins` 数组末尾加一段。模板见 [`docs/INDEX-FORMAT.md`](docs/INDEX-FORMAT.md)。
+2. 想推荐它，再把同一段原样复制到 `indexes/picks.json`。先收藏，后推荐。
+3. 新建 `plugin-notes/<包名>/README.md`，把索引里的 `homepage` 指向它。目录名就是包名，带作用域的也要写全。
+4. 有推荐配置，就在同目录加 `config.patch.yml`，并给索引里的插件加上 `has-config` 标签。
+5. 提交。网页版由 GitHub Pages 自动渲染，不用额外操作。等缓存过期，DSH 里就能看到。
 
 任何一处写错，DSH 会拒掉整个索引，并在「发现 → 管理索引源」里给出原因和出错的路径。
 
