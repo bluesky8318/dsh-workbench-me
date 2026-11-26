@@ -1,0 +1,34 @@
+# dsh-plugin-zn-agent-client 0.3.0 的推荐配置
+# 抄自我的 profile desktop（DSH 0.2.2-rc.5，2026-11-26）。
+# 用法：把下面这个条目追加到 ~/.dsh/profiles/<profile>/cordis.patch.yml 的数组末尾。
+# 条目 id 必须和 DSH 配置树里的条目 id 一致；选项都写在 config 下面。
+# CLI 命令按你本机实际安装情况增删。
+- id: dsh-plugin-zn-agent-client
+  config:
+    agents:
+      - id: qoder
+        displayName: Qoder CLI
+        command: qodercli
+        args: [ '--acp' ]
+      - id: kimi
+        displayName: Kimi CLI
+        command: kimi
+        args: [ 'acp' ]
+      - id: mcode
+        displayName: mcode
+        command: mcode
+      - id: pi
+        displayName: Pi
+        command: pi
+      - id: codex
+        displayName: Codex CLI
+        command: codex
+      - id: claude-code
+        displayName: Claude Code
+        command: claude
+        # CLI 会话默认附加 --dangerously-skip-permissions（CLI 启动参数）。
+        cliArgs: [ '--dangerously-skip-permissions' ]
+    defaultAgent: qoder
+    autoAllowPermissions: true
+    logEvents: false
+  disabled: false

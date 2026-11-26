@@ -1,0 +1,6 @@
+# @michengai/dsh-skills-manager 1.5.5 的推荐配置
+# 抄自我的 profile desktop（DSH 0.2.2-rc.5，2026-11-26）。
+# 用法：把下面这个条目追加到 ~/.dsh/profiles/<profile>/cordis.patch.yml 的数组末尾。
+# 这一行的作用是「装了但先不启用」。想启用就删掉它，或在插件页打开开关。
+- id: skills-manager
+  disabled: true

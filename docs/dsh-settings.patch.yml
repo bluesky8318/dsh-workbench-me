@@ -1,0 +1,39 @@
+# DSH 自带功能的推荐设置
+# 抄自我的 profile desktop（DSH 0.2.2-rc.5，2026-11-26）。
+# 用法：把下面这些条目追加到 ~/.dsh/profiles/<profile>/cordis.patch.yml 的数组末尾，
+#      顶格的「- id:」和文件里已有的条目对齐。
+# 规则：条目 id 必须和 DSH 配置树里的条目 id 一致；同一个 id 已有条目时，直接改那一条。
+# 含义（中文名称取自界面文案）：
+#   ui-settings-account  首次引导已完成（version 1 / step done）。
+#                        用途两类都选：办公与创作、代码与开发（purpose: both）。
+#                        工作过程选「完整过程」（process: detailed）。
+#                        completion、usage 照抄原值（completed / detailed）。
+#                        developerTools 开。
+#   ui-chat               对话页：「性能与用量」「工作步骤展示」都选「详细」；
+#                        网页链接在「应用内侧边栏」打开。
+#   ui-settings           设置页：启用
+#   ui-theme              主题：跟随系统
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    purpose: both
+    process: detailed
+    completion: completed
+    usage: detailed
+    developerTools: true
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: detailed
+    performanceUsage: detailed
+    linkOpening: sidebar
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: system

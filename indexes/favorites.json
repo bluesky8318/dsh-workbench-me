@@ -1,0 +1,371 @@
+{
+  "format": 1,
+  "title": {
+    "en": "My favorites",
+    "zh": "我的收藏"
+  },
+  "description": {
+    "en": "DSH plugins I bookmarked, ready to reinstall anytime.",
+    "zh": "我收藏的 DSH 插件：备查，随时可以装回。"
+  },
+  "metadata": {
+    "categories": {
+      "market": {
+        "title": {
+          "en": "Plugins & management",
+          "zh": "插件市场与管理"
+        }
+      },
+      "context": {
+        "title": {
+          "en": "Context",
+          "zh": "上下文"
+        }
+      },
+      "ui": {
+        "title": {
+          "en": "UI & workflow",
+          "zh": "界面与效率"
+        }
+      },
+      "agent": {
+        "title": {
+          "en": "Agents & terminal",
+          "zh": "Agent 与终端"
+        }
+      },
+      "knowledge": {
+        "title": {
+          "en": "Knowledge & notes",
+          "zh": "知识与笔记"
+        }
+      },
+      "media": {
+        "title": {
+          "en": "Design & creation",
+          "zh": "设计与创作"
+        }
+      }
+    },
+    "labels": {
+      "has-config": {
+        "title": {
+          "en": "Has config recipe",
+          "zh": "有推荐配置"
+        }
+      },
+      "github-only": {
+        "title": {
+          "en": "GitHub-only",
+          "zh": "只在 GitHub"
+        }
+      },
+      "mine": {
+        "title": {
+          "en": "My own plugin",
+          "zh": "我自己写的"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@michengai/dsh-skills-manager",
+      "title": "Skills 管理器",
+      "description": {
+        "en": "DSH Skills Manager — load and safely manage local Agent Skills in DeepSeek Harness.",
+        "zh": "DSH Skills Manager：在 DSH 里统一加载、安全管理本机 Agent Skills。"
+      },
+      "author": "MichengAI",
+      "icon": "https://cdn.jsdelivr.net/npm/@michengai/dsh-skills-manager@1.5.5/assets/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/@michengai/dsh-skills-manager/README.md",
+      "repository": {
+        "url": "https://github.com/MichengAI/dsh-skills-manager"
+      },
+      "keywords": [
+        "skills",
+        "skill",
+        "manager",
+        "技能",
+        "管理"
+      ],
+      "metadata": {
+        "category": "market",
+        "labels": [
+          "has-config"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.5.5",
+          "publishTimestamp": 1795520189,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@michengai/dsh-archive-manager",
+      "title": "会话归档管理",
+      "description": {
+        "en": "Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
+        "zh": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。"
+      },
+      "author": "MichengAI",
+      "icon": "https://cdn.jsdelivr.net/npm/@michengai/dsh-archive-manager@1.5.0/assets/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/@michengai/dsh-archive-manager/README.md",
+      "repository": {
+        "url": "https://github.com/MichengAI/dsh-archive-manager"
+      },
+      "keywords": [
+        "archive",
+        "session",
+        "restore",
+        "归档",
+        "会话"
+      ],
+      "metadata": {
+        "category": "market",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "1.5.0",
+          "publishTimestamp": 1795570475,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@getnote/dsh-plugin",
+      "title": "得到大脑笔记",
+      "description": {
+        "en": "Search, save and read Dedao GetNote notes in natural language inside DeepSeek Harness.",
+        "zh": "在 DeepSeek Harness 中用自然语言搜索、保存和阅读得到大脑笔记。"
+      },
+      "author": "iswalle",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/@getnote/dsh-plugin/README.md",
+      "repository": {
+        "url": "https://github.com/iswalle/getnote-dsh-plugin"
+      },
+      "keywords": [
+        "getnote",
+        "得到",
+        "得到大脑",
+        "笔记",
+        "note"
+      ],
+      "metadata": {
+        "category": "knowledge",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1795007497,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ds-bot",
+      "title": "常驻 Bot 团队",
+      "description": {
+        "en": "DS Bot: a team of long-lived Bots for DeepSeek Harness, with Main Bots, Bot-to-Bot messages and group chats.",
+        "zh": "DS Bot：一组常驻 Bot，有主 Bot、Bot 之间互发消息和群聊。"
+      },
+      "author": "Fei2411",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/ds-bot/README.md",
+      "repository": {
+        "url": "https://github.com/Fei2411/DS-Bot"
+      },
+      "keywords": [
+        "bot",
+        "bots",
+        "group chat",
+        "机器人",
+        "群聊"
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.3.10",
+          "publishTimestamp": 1795343607,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-guizang-design",
+      "title": "歸藏设计",
+      "description": {
+        "en": "Guizang design skills for DSH: web PPT, image-text cards, web typography and de-AI-flavor writing — one design system, plus a gallery of official examples and your own work.",
+        "zh": "歸藏设计：网页 PPT、图文卡片、网页排版、去 AI 味四个 skill，一套设计系统；展示库收着官方示例和你做过的作品。"
+      },
+      "author": "op7418",
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-guizang-design@0.1.4/icon.png",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-guizang-design/README.md",
+      "repository": {
+        "url": "https://github.com/op7418/dsh-guizang-design"
+      },
+      "keywords": [
+        "design",
+        "ppt",
+        "slides",
+        "设计",
+        "图文",
+        "排版",
+        "去 AI 味"
+      ],
+      "metadata": {
+        "category": "media",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.4",
+          "publishTimestamp": 1793866001,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-media-desk",
+      "title": "新媒体创作台",
+      "description": {
+        "en": "From one-line idea to a finished draft: talking scripts, titles, video covers, images and storyboard sketches.",
+        "zh": "一句话记灵感，一键成稿：口播脚本、标题、视频封面、配图和黑白线稿分镜。"
+      },
+      "author": "woniuniuniu",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-media-desk/README.md",
+      "repository": {
+        "url": "https://github.com/woniuniuniu/dsh-media-desk"
+      },
+      "keywords": [
+        "media",
+        "video",
+        "script",
+        "cover",
+        "口播",
+        "脚本",
+        "封面",
+        "分镜",
+        "自媒体"
+      ],
+      "metadata": {
+        "category": "media",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "2.7.2",
+          "publishTimestamp": 1794762732,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-obsidian-bridge",
+      "title": "Obsidian 库工作台",
+      "description": {
+        "en": "Obsidian Vault Studio for DeepSeek Harness: local vault index, hybrid semantic search, and safe note writing.",
+        "zh": "Obsidian 库工作台：本地库索引、混合语义搜索、安全写笔记。"
+      },
+      "author": "spark-ai-boy",
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-obsidian-bridge@0.1.18/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-obsidian-bridge/README.md",
+      "repository": {
+        "url": "https://github.com/spark-ai-boy/dsh-obsidian-bridge"
+      },
+      "keywords": [
+        "obsidian",
+        "vault",
+        "notes",
+        "笔记",
+        "知识库"
+      ],
+      "metadata": {
+        "category": "knowledge",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.18",
+          "publishTimestamp": 1794055212,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-documd",
+      "title": "docu.md 文件预览",
+      "description": {
+        "en": "Right-sidebar file preview for DeepSeek Harness (dsh), rendering Markdown and code with the docu.md engine inside a sandboxed iframe.",
+        "zh": "右侧栏文件预览：在沙箱 iframe 里用 docu.md 引擎渲染 Markdown 和代码。"
+      },
+      "author": "bluesky8318",
+      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-documd@7c58e364b90f40739ef191e677f6f502e3abbd59/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-plugin-documd/README.md",
+      "repository": {
+        "url": "https://github.com/bluesky8318/dsh-plugin-documd"
+      },
+      "keywords": [
+        "markdown",
+        "preview",
+        "documd",
+        "docu.md",
+        "预览",
+        "侧栏"
+      ],
+      "metadata": {
+        "category": "ui",
+        "labels": [
+          "github-only",
+          "mine"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1794066017,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/bluesky8318/dsh-plugin-documd",
+            "commit": "7c58e364b90f40739ef191e677f6f502e3abbd59"
+          }
+        }
+      ]
+    }
+  ]
+}

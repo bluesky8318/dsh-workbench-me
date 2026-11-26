@@ -1,0 +1,373 @@
+{
+  "format": 1,
+  "title": {
+    "en": "My picks",
+    "zh": "我的推荐"
+  },
+  "description": {
+    "en": "DSH plugins I actually use, pinned to known-good versions.",
+    "zh": "我在用的 DSH 插件推荐：实际用过，版本固定。"
+  },
+  "metadata": {
+    "categories": {
+      "market": {
+        "title": {
+          "en": "Plugins & management",
+          "zh": "插件市场与管理"
+        }
+      },
+      "context": {
+        "title": {
+          "en": "Context",
+          "zh": "上下文"
+        }
+      },
+      "ui": {
+        "title": {
+          "en": "UI & workflow",
+          "zh": "界面与效率"
+        }
+      },
+      "agent": {
+        "title": {
+          "en": "Agents & terminal",
+          "zh": "Agent 与终端"
+        }
+      },
+      "knowledge": {
+        "title": {
+          "en": "Knowledge & notes",
+          "zh": "知识与笔记"
+        }
+      },
+      "media": {
+        "title": {
+          "en": "Design & creation",
+          "zh": "设计与创作"
+        }
+      }
+    },
+    "labels": {
+      "has-config": {
+        "title": {
+          "en": "Has config recipe",
+          "zh": "有推荐配置"
+        }
+      },
+      "github-only": {
+        "title": {
+          "en": "GitHub-only",
+          "zh": "只在 GitHub"
+        }
+      },
+      "mine": {
+        "title": {
+          "en": "My own plugin",
+          "zh": "我自己写的"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dshmarket",
+      "title": "可视化插件市场",
+      "description": {
+        "en": "Visual plugin market inside DeepSeek Harness — browse, search, and one-click install community plugins.",
+        "zh": "DSH 可视化插件市场：浏览、搜索社区插件，一键安装。"
+      },
+      "author": "dsh-market",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dshmarket/README.md",
+      "repository": {
+        "url": "https://github.com/dsh-market/dsh-market"
+      },
+      "keywords": [
+        "market",
+        "marketplace",
+        "插件市场",
+        "商店",
+        "install",
+        "awesome-dsh-plugin"
+      ],
+      "metadata": {
+        "category": "market",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "1.84.1",
+          "publishTimestamp": 1795534482,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "billion-context",
+      "title": "上下文压缩",
+      "description": {
+        "en": "A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions, and compression quality.",
+        "zh": "上下文压缩插件：上下文窗口很小也够用，token 少用 5 倍，单个会话可以持续一个月。"
+      },
+      "author": "ranxianglei",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/billion-context/README.md",
+      "repository": {
+        "url": "https://github.com/ranxianglei/billion-context"
+      },
+      "keywords": [
+        "context",
+        "compress",
+        "compression",
+        "上下文",
+        "压缩",
+        "摘要"
+      ],
+      "metadata": {
+        "category": "context",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.216",
+          "publishTimestamp": 1794905865,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-context",
+      "title": "上下文面板",
+      "description": {
+        "en": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
+        "zh": "查看和管理上下文：上下文面板和 context 命令，看懂上下文由什么组成、如何变化。"
+      },
+      "author": "bowenliang123",
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-context@0.87.1/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-context/README.md",
+      "repository": {
+        "url": "https://github.com/bowenliang123/dsh-context"
+      },
+      "keywords": [
+        "context",
+        "dashboard",
+        "上下文",
+        "面板"
+      ],
+      "metadata": {
+        "category": "context",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.87.1",
+          "publishTimestamp": 1795371681,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-prompt",
+      "title": "Prompt 工具箱",
+      "description": {
+        "en": "Prompt toolbox for DeepSeek Harness: preset + custom prompt templates, one-click insert into the conversation.",
+        "zh": "Prompt 工具箱：预制 + 自定义 prompt 模板，点击即插入当前对话输入框。"
+      },
+      "author": "FeatherHunter",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-prompt/README.md",
+      "repository": {
+        "url": "https://github.com/FeatherHunter/dsh-prompt"
+      },
+      "keywords": [
+        "prompt",
+        "template",
+        "提示词",
+        "模板"
+      ],
+      "metadata": {
+        "category": "ui",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.4.41",
+          "publishTimestamp": 1793647086,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-zn-agent-client",
+      "title": "ACP 调用本机 CLI agent",
+      "description": {
+        "en": "DSH plugin that adds ACP (Agent Client Protocol) capability: invoke local CLI agents (Claude Code, Codex, Gemini CLI, opencode, etc.) over stdio from within DeepSeek Harness.",
+        "zh": "在 DSH 里通过 ACP 调用本机 CLI agent（Claude Code、Codex、Gemini CLI、opencode 等）。"
+      },
+      "author": "bluesky8318",
+      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-zn-agent-client@4a50f03e6eca33f4bbbcdd4699c1aaf13421984d/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-plugin-zn-agent-client/README.md",
+      "repository": {
+        "url": "https://github.com/bluesky8318/dsh-plugin-zn-agent-client"
+      },
+      "keywords": [
+        "acp",
+        "agent",
+        "claude",
+        "codex",
+        "gemini",
+        "cli",
+        "子代理"
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": [
+          "has-config",
+          "github-only",
+          "mine"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1795100079,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/bluesky8318/dsh-plugin-zn-agent-client",
+            "commit": "4a50f03e6eca33f4bbbcdd4699c1aaf13421984d"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-better-sidebar",
+      "title": "更好的侧栏",
+      "description": {
+        "en": "Better Sidebar for DSH — file tree, editor, changes, tasks and side chat in one column, separate for every conversation.",
+        "zh": "更好的侧栏：文件树、编辑器、改动、任务和侧边对话放在一栏，每个会话各自独立。"
+      },
+      "author": "omdsh-dev",
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-better-sidebar@0.33.0/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-better-sidebar/README.md",
+      "repository": {
+        "url": "https://github.com/omdsh-dev/DSH-better-sidebar"
+      },
+      "keywords": [
+        "sidebar",
+        "editor",
+        "file tree",
+        "侧栏",
+        "编辑器",
+        "文件树"
+      ],
+      "metadata": {
+        "category": "ui",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.33.0",
+          "publishTimestamp": 1795508546,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.3 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-herdr",
+      "title": "Herdr 终端",
+      "description": {
+        "en": "Embeds a Herdr terminal in the DSH sidebar and auto-connects to your remote Herdr session over the host PTY service.",
+        "zh": "在 DSH 侧栏嵌入 Herdr 终端，并通过宿主 PTY 服务自动连接远程 Herdr 会话。"
+      },
+      "author": "kilbertert",
+      "icon": "https://cdn.jsdelivr.net/gh/kilbertert/dsh-herdr@e58f26742688d9d90442fbe8a21f9ec6208ab7ac/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-herdr/README.md",
+      "repository": {
+        "url": "https://github.com/kilbertert/dsh-herdr"
+      },
+      "keywords": [
+        "herdr",
+        "terminal",
+        "pty",
+        "终端",
+        "远程"
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": [
+          "github-only"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1794073721,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/kilbertert/dsh-herdr",
+            "commit": "e58f26742688d9d90442fbe8a21f9ec6208ab7ac"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@michengai/dsh-btw",
+      "title": "旁问",
+      "description": {
+        "en": "One-shot read-only side-ask plugin: answers from current context in an independent bubble, no tool execution.",
+        "zh": "DSH 一次性只读旁问插件：基于当前上下文回答，独立气泡，不执行工具。"
+      },
+      "author": "MichengAI",
+      "icon": "https://cdn.jsdelivr.net/npm/@michengai/dsh-btw@1.4.3/assets/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/@michengai/dsh-btw/README.md",
+      "repository": {
+        "url": "https://github.com/MichengAI/dsh-btw"
+      },
+      "keywords": [
+        "ask",
+        "side-ask",
+        "readonly",
+        "旁问",
+        "提问"
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "1.4.3",
+          "publishTimestamp": 1795510309,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
