@@ -250,7 +250,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 建仓 `bluesky8318/dsh-workbench-me`，公开，`main` 分支。本地克隆在工作区目录下，和其它仓库并列。
 - 首个提交 `c38baf1`：两个索引、16 个说明页、2 个配置片段、`INDEX-FORMAT.md`、`dsh-settings.patch.yml`。随后加入 README 和本文。
 - 网页版：去掉 `.nojekyll` 和跳转页 `index.html`，加 `_config.yml`，交给 Pages 自带的 Jekyll 渲染。
-- Pages：Deploy from a branch，`main` 的根目录，证书已签发。
+- Pages：Deploy from a branch，`main` 的根目录，证书已签发。随后打开了「Enforce HTTPS」，站内回首页的链接才是 https。
 
 验证过什么：
 
@@ -258,6 +258,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 安装目标：npm 来源得到 `name@version`，git 来源得到 `git+https://github.com/<owner>/<repo>.git#<commit>`。
 - 10 个图标地址、16 个说明页链接都能打开。
 - Pages 上的两个文件和仓库里的逐字节一致（第一轮实测）。Pages 构建状态是 `built`，对应最新提交。
+- 网页版：Pages 的 Jekyll 构建成功。首页、说明页和 `docs/` 都是渲染好的 HTML，标题取自各页第一个标题，每页有回首页的链接。`indexes/*.json` 不经渲染，和仓库里的逐字节一致。
 - jsDelivr 镜像上的 README 和索引已是最新提交的内容。`purge.jsdelivr.net` 刷新缓存的接口可用。
 
 还没做的：
