@@ -175,21 +175,23 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 ## 5. 地址
 
-2026-11-26 建仓后在本机实测。本机走代理，不代表国内直连。
+2026-11-26 建仓后在本机实测了两轮，下午四点四十和四点五十。本机走代理，不代表国内直连。
 
 | 渠道 | 地址 | 实测 | 结论 |
 | --- | --- | --- | --- |
-| GitHub Pages | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/<清单>.json` | 200，0 跳转，1.8 到 7.2 秒 | 主用 |
-| jsDelivr 镜像 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json` | 200，0 跳转，1.4 到 1.9 秒 | 备用。边缘缓存最长 12 小时 |
-| raw.githubusercontent.com | `https://raw.githubusercontent.com/bluesky8318/dsh-workbench-me/main/indexes/<清单>.json` | 200，0 跳转，0.8 秒 | 可用。国内直连差 |
+| jsDelivr 镜像 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json` | 两轮都是 200，0 跳转。0.6 到 1.9 秒，12 次全通 | 主用 |
+| GitHub Pages | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/<清单>.json` | 第一轮 200，0 跳转，1.8 到 7.2 秒。第二轮 12 次全断：连上后 5 秒被掐断 | 备用。时好时坏 |
+| raw.githubusercontent.com | `https://raw.githubusercontent.com/bluesky8318/dsh-workbench-me/main/indexes/<清单>.json` | 200，0 跳转，0.6 到 1.1 秒 | 可用。国内直连差 |
 | `bluesky8318.github.io` | Pages 默认域名 | 301 到自定义域 | 不可用 |
 | unpkg、npmmirror 文件接口 | npm 包镜像 | 302 | 不可用 |
 
 说明：
 
-- 账号的用户站绑了自定义域 `blog.zeronote.org.cn`，所以默认域名会 301。DSH 拒绝重定向。
-- [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。建仓后实测通过。
-- Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。提交后最迟约 20 分钟生效。
+- **Pages 为什么时好时坏。** 排查结果：域名的 DNS 正常（`blog.zeronote.org.cn` 是 `bluesky8318.github.io` 的别名）。连同一个 Pages IP，带 `github.io` 域名能通，带自定义域名就被掐断，博客首页同样打不开。HTTP 和 HTTPS 都一样。差别只在域名，多半是本机代理按域名分流，把这个域名走了直连。这是推断，没有改代理和 Pages 配置去验证。换一个网络环境可能相反，所以 Pages 地址留着当备用。
+- **jsDelivr 的代价是缓存。** 边缘缓存最长 12 小时（响应头 `s-maxage=43200`）。提交后想立刻生效，访问 `https://purge.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json`，实测返回 `status: finished`。
+- 账号的用户站绑了自定义域，所以默认域名会 301。DSH 拒绝重定向。
+- [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。
+- Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。
 - 索引源按 profile 保存。新建 profile 或换机器，要重新添加。
 
 ## 6. 写索引要知道的规则
@@ -255,7 +257,8 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 官方校验器 `@deepseek-ai/dsh-plugin-market-index@0.2.1-alpha.4`：`parseMarketIndex` 对两个文件都通过。Pages、jsDelivr、raw 三种地址各跑了一遍。
 - 安装目标：npm 来源得到 `name@version`，git 来源得到 `git+https://github.com/<owner>/<repo>.git#<commit>`。
 - 10 个图标地址、16 个说明页链接都能打开。
-- Pages 上的两个文件和仓库里的逐字节一致。
+- Pages 上的两个文件和仓库里的逐字节一致（第一轮实测）。Pages 构建状态是 `built`，对应最新提交。
+- jsDelivr 镜像上的 README 和索引已是最新提交的内容。`purge.jsdelivr.net` 刷新缓存的接口可用。
 
 还没做的：
 
