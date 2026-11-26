@@ -13,22 +13,28 @@ DSH → 插件 → 发现 → 添加索引源，粘贴地址。看不到「发�
 | 我的推荐 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/picks.json` | 200，0 跳转，0.6 到 1.9 s |
 | 我的收藏 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/favorites.json` | 200，0 跳转，0.6 到 1.9 s |
 
-jsDelivr 是镜像，源文件在这个仓库的 `indexes/` 里。它有缓存，提交后最迟 12 小时生效（响应头 `s-maxage=43200`）。想立刻生效，在浏览器里打开下面两个地址，各刷新一次缓存：
+在浏览器里打开这两个地址，看到的是以 `"format": 1` 开头的 JSON，和仓库 `indexes/` 里的文件逐字节相同。
 
-- `https://purge.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/picks.json`
-- `https://purge.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/favorites.json`
+jsDelivr 打不开时，换 GitHub Pages 的地址，文件是同一份：
 
-备用的 GitHub Pages 地址，文件是同一份：
-
-- `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/picks.json`
-- `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/favorites.json`
+| 清单 | 备用地址 |
+| --- | --- |
+| 我的推荐 | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/picks.json` |
+| 我的收藏 | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/favorites.json` |
 
 注意：
 
+- 加进 DSH 的只有「索引源地址」表里的两个地址。一个清单加一个就够。
 - Pages 为什么只做备用：它在本机时好时坏。同一个 IP 上，`github.io` 域名能通，自定义域名 `blog.zeronote.org.cn` 会在连接后 5 秒被掐断，博客首页也一样。多半是本机代理对这个域名的分流规则导致的，换一个网络环境可能相反。两个地址都留着，哪个通用哪个。
 - 索引地址必须直接返回 2xx，不能跳转。`bluesky8318.github.io/...` 会 301，不要用。
 - 提交后 Pages 约 10 分钟内生效，DSH 自己还会再缓存 10 分钟。
 - 索引源按 profile 保存。新建 profile 或换机器，要重新添加。
+
+### 刷新 jsDelivr 缓存（可选）
+
+jsDelivr 是镜像，有缓存，提交后最迟 12 小时生效（响应头 `s-maxage=43200`）。等不及时就手动刷新：把索引地址里的 `cdn.jsdelivr.net` 换成 `purge.jsdelivr.net`，其余不变，在浏览器里打开。
+
+刷新地址返回的是一小段执行结果，`"status": "finished"` 表示缓存已清。它不是索引内容，不能加进 DSH。
 
 ## 新机恢复
 

@@ -188,7 +188,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 说明：
 
 - **Pages 为什么时好时坏。** 排查结果：域名的 DNS 正常（`blog.zeronote.org.cn` 是 `bluesky8318.github.io` 的别名）。连同一个 Pages IP，带 `github.io` 域名能通，带自定义域名就被掐断，博客首页同样打不开。HTTP 和 HTTPS 都一样。差别只在域名，多半是本机代理按域名分流，把这个域名走了直连。这是推断，没有改代理和 Pages 配置去验证。换一个网络环境可能相反，所以 Pages 地址留着当备用。
-- **jsDelivr 的代价是缓存。** 边缘缓存最长 12 小时（响应头 `s-maxage=43200`）。提交后想立刻生效，访问 `https://purge.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json`，实测返回 `status: finished`。
+- **jsDelivr 的代价是缓存。** 边缘缓存最长 12 小时（响应头 `s-maxage=43200`）。提交后想立刻生效，把索引地址里的 `cdn.jsdelivr.net` 换成 `purge.jsdelivr.net` 再打开，实测返回 `status: finished`。这个地址返回的是刷新结果，不是索引内容，不能当索引源。README 初版把它和索引地址并列成两条，点开后容易被误认成索引内容，所以改成了单独一节。
 - 账号的用户站绑了自定义域，所以默认域名会 301。DSH 拒绝重定向。
 - [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。
 - Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。
