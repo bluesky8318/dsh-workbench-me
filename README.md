@@ -4,6 +4,8 @@
 
 「我的推荐」「我的收藏」是两个**插件索引源**。在 DSH「插件 → 发现」里添加地址，就能把插件一个个点着装回来。每个插件另有一页说明：它是做什么的、我固定在哪个版本、已知的坑、推荐配置。
 
+网页版：<https://blog.zeronote.org.cn/dsh-workbench-me/>。GitHub Pages 把仓库里的 Markdown 直接渲染成网页，和这里的内容是同一份。
+
 ## 索引源地址
 
 DSH → 插件 → 发现 → 添加索引源，粘贴地址。看不到「发现」页时，先在「插件 → 实验性插件」里打开「自定义插件索引」。
@@ -50,27 +52,27 @@ jsDelivr 是镜像，有缓存，提交后最迟 12 小时生效（响应头 `s-
 
 | 插件 | 固定版本 | 它做什么 | 推荐配置 |
 | --- | --- | --- | --- |
-| [dshmarket](plugin-notes/dshmarket/README.md) | 1.84.1 | 可视化插件市场 | 无 |
-| [billion-context](plugin-notes/billion-context/README.md) | 0.1.216 | 上下文压缩 | 无 |
-| [dsh-context](plugin-notes/dsh-context/README.md) | 0.87.1 | 上下文面板 | 无 |
-| [dsh-prompt](plugin-notes/dsh-prompt/README.md) | 0.4.41 | Prompt 工具箱 | 无 |
-| [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/README.md) | 0.3.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
-| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/README.md) | 0.33.0 | 更好的侧栏 | 无 |
-| [dsh-herdr](plugin-notes/dsh-herdr/README.md) | 0.1.0 | Herdr 终端 | 无 |
-| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/README.md) | 1.4.3 | 旁问 | 无 |
+| [dshmarket](plugin-notes/dshmarket/) | 1.84.1 | 可视化插件市场 | 无 |
+| [billion-context](plugin-notes/billion-context/) | 0.1.216 | 上下文压缩 | 无 |
+| [dsh-context](plugin-notes/dsh-context/) | 0.87.1 | 上下文面板 | 无 |
+| [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
+| [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.3.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
+| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.33.0 | 更好的侧栏 | 无 |
+| [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
+| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.3 | 旁问 | 无 |
 
 ### 我的收藏（`indexes/favorites.json`）
 
 | 插件 | 固定版本 | 它做什么 | 推荐配置 |
 | --- | --- | --- | --- |
-| [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/README.md) | 1.5.5 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
-| [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/README.md) | 1.5.0 | 会话归档管理 | 无 |
-| [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/README.md) | 0.2.0 | 得到大脑笔记 | 无 |
-| [ds-bot](plugin-notes/ds-bot/README.md) | 0.3.10 | 常驻 Bot 团队 | 无 |
-| [dsh-guizang-design](plugin-notes/dsh-guizang-design/README.md) | 0.1.4 | 歸藏设计 | 无 |
-| [dsh-media-desk](plugin-notes/dsh-media-desk/README.md) | 2.7.2 | 新媒体创作台 | 无 |
-| [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/README.md) | 0.1.18 | Obsidian 库工作台 | 无 |
-| [dsh-plugin-documd](plugin-notes/dsh-plugin-documd/README.md) | 1.0.1 | docu.md 文件预览 | 无 |
+| [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.5 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
+| [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.5.0 | 会话归档管理 | 无 |
+| [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.2.0 | 得到大脑笔记 | 无 |
+| [ds-bot](plugin-notes/ds-bot/) | 0.3.10 | 常驻 Bot 团队 | 无 |
+| [dsh-guizang-design](plugin-notes/dsh-guizang-design/) | 0.1.4 | 歸藏设计 | 无 |
+| [dsh-media-desk](plugin-notes/dsh-media-desk/) | 2.7.2 | 新媒体创作台 | 无 |
+| [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/) | 0.1.18 | Obsidian 库工作台 | 无 |
+| [dsh-plugin-documd](plugin-notes/dsh-plugin-documd/) | 1.0.1 | docu.md 文件预览 | 无 |
 
 ## 推荐配置怎么用
 
@@ -87,15 +89,14 @@ jsDelivr 是镜像，有缓存，提交后最迟 12 小时生效（响应头 `s-
 
 ```text
 dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目录
-├── README.md                     本文件
-├── index.html                    打开站点根路径时跳回本仓库
-├── .nojekyll                     让 Pages 原样发布文件
+├── README.md                     本文件，也是网页版的首页
+├── _config.yml                   Pages 自带 Jekyll 的配置：站点标题和主题
 ├── indexes/                      索引源：一个文件就是一个「插件索引源」
 │   ├── picks.json                我的推荐
 │   └── favorites.json            我的收藏
 ├── plugin-notes/                 插件的说明，不是插件本身：一个插件一个目录，目录名就是包名
 │   ├── dsh-context/
-│   │   └── README.md             它做什么、固定版本、已知的坑、装完还要做
+│   │   └── README.md             它做什么、固定版本、已知的坑、装完还要做。也是网页版的一页
 │   └── dsh-plugin-zn-agent-client/
 │       ├── README.md
 │       └── config.patch.yml      可选：推荐配置，能直接粘进 profile 的 cordis.patch.yml
@@ -113,14 +114,14 @@ DSH 会读的只有 `indexes/` 下的两个 JSON。其余都是给人看的。
 1. 打开 `indexes/picks.json` 或 `favorites.json`，在 `plugins` 数组末尾加一段。模板见 [`docs/INDEX-FORMAT.md`](docs/INDEX-FORMAT.md)。
 2. 新建 `plugin-notes/<包名>/README.md`，把索引里的 `homepage` 指向它。目录名就是包名，带作用域的也要写全。
 3. 有推荐配置，就在同目录加 `config.patch.yml`，并给索引里的插件加上 `has-config` 标签。
-4. 提交。等缓存过期，DSH 里就能看到。
+4. 提交。网页版由 GitHub Pages 自动渲染，不用额外操作。等缓存过期，DSH 里就能看到。
 
 任何一处写错，DSH 会拒掉整个索引，并在「发现 → 管理索引源」里给出原因和出错的路径。
 
 ## 刻意不放的东西
 
 - 没有 `package.json`，不声明 `dsh.bundle`。这个仓库不是插件。
-- 没有构建步骤。`indexes/*.json` 就是源文件，直接手改。
+- 没有本地的构建步骤。`indexes/*.json` 就是源文件，直接手改。网页版由 GitHub Pages 自带的 Jekyll 渲染，配置只有 `_config.yml`。
 - 没有密钥和本机路径。
 - 没有第三方插件的代码或整份 README，只有链接和自己写的说明。图标也只引用 jsDelivr 上按版本固定的地址。
 

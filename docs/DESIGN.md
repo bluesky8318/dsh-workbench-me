@@ -23,15 +23,14 @@
 
 ```text
 dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目录
-├── README.md                     索引源地址、新机恢复、两张清单
-├── index.html                    访问站点根路径时跳回仓库
-├── .nojekyll                     让 Pages 原样发布文件
+├── README.md                     索引源地址、新机恢复、两张清单。也是网页版的首页
+├── _config.yml                   Pages 自带 Jekyll 的配置：站点标题和主题
 ├── indexes/                      索引源：一个文件就是一个「插件索引源」
 │   ├── picks.json                我的推荐
 │   └── favorites.json            我的收藏
 ├── plugin-notes/                 插件的说明，不是插件本身。一个插件一个目录，目录名就是包名
 │   ├── dsh-context/
-│   │   └── README.md
+│   │   └── README.md             同时渲染成网页版的一页
 │   └── dsh-plugin-zn-agent-client/
 │       ├── README.md
 │       └── config.patch.yml      可选：推荐配置，能直接粘进 profile
@@ -54,8 +53,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 | `plugin-notes/<包名>/config.patch.yml` | 可选。能直接粘进 profile 的推荐配置 | 推荐配置变了时 |
 | `docs/dsh-settings.patch.yml` | DSH 自带界面的推荐设置 | 设置变了时 |
 | `docs/INDEX-FORMAT.md` | 字段表、两种来源的模板、常见被拒原因 | DSH 改索引格式时 |
-| `index.html` | 跳回仓库 | 不用改 |
-| `.nojekyll` | 空文件 | 不用改 |
+| `_config.yml` | Pages 自带 Jekyll 的配置：站点标题、主题。网页版靠它 | 换主题时 |
 
 ### 2.2 这些文件怎么串起来
 
@@ -80,8 +78,8 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 ### 2.5 刻意不放的东西
 
 - 没有 `package.json`，不声明 `dsh.bundle`。这个仓库不是插件。
-- 没有构建步骤，没有 `dist/`。`indexes/*.json` 就是源文件，直接手改。
-- 没有密钥和本机路径。仓库是公开的，Pages 还会把整个仓库原样发布。
+- 没有本地的构建步骤，没有 `dist/`。`indexes/*.json` 就是源文件，直接手改。网页版由 GitHub Pages 自带的 Jekyll 渲染。
+- 没有密钥和本机路径。仓库是公开的，Pages 还会把整个仓库发布出去。
 - 没有第三方插件的代码、整份 README 或图标文件。只放链接和自己写的说明。
 
 ### 2.6 方案怎么演变到这一步
@@ -192,6 +190,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 账号的用户站绑了自定义域，所以默认域名会 301。DSH 拒绝重定向。
 - [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。
 - Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。
+- **网页版也走 Pages。** <https://blog.zeronote.org.cn/dsh-workbench-me/> 是 README 渲染出的首页，16 个说明页和 `docs/` 一并渲染。`indexes/*.json` 不经渲染，原样发布。做这件事的是 Pages 默认开着的几个 Jekyll 插件：没有 front matter 的 Markdown 也渲染，`README.md` 自动当目录首页，相对链接里的 `.md` 改写成 `.html`，标题取自第一个标题。仓库里只需要 `_config.yml`。
 - 索引源按 profile 保存。新建 profile 或换机器，要重新添加。
 
 ## 6. 写索引要知道的规则
@@ -249,7 +248,8 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 做了什么：
 
 - 建仓 `bluesky8318/dsh-workbench-me`，公开，`main` 分支。本地克隆在工作区目录下，和其它仓库并列。
-- 首个提交 `c38baf1`：两个索引、16 个说明页、2 个配置片段、`INDEX-FORMAT.md`、`dsh-settings.patch.yml`。随后加入 README、`index.html` 和本文。
+- 首个提交 `c38baf1`：两个索引、16 个说明页、2 个配置片段、`INDEX-FORMAT.md`、`dsh-settings.patch.yml`。随后加入 README 和本文。
+- 网页版：去掉 `.nojekyll` 和跳转页 `index.html`，加 `_config.yml`，交给 Pages 自带的 Jekyll 渲染。
 - Pages：Deploy from a branch，`main` 的根目录，证书已签发。
 
 验证过什么：

@@ -1,0 +1,8 @@
+# GitHub Pages 自带的 Jekyll 用这份配置，把仓库里的 Markdown 渲染成网页。
+# 仓库里没有任何构建脚本，提交即发布。
+title: dsh-workbench-me
+description: 我的 DSH（DeepSeek Harness）插件清单与配置
+lang: zh-CN
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-seo-tag
