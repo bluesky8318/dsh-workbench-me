@@ -1,0 +1,264 @@
+# dsh-workbench-me —— 我的 DSH 工作台 · 设计与落地记录
+
+> v1.0 · 2026-11-26 · 依据本机 DSH 0.2.2-rc.5 的文档和实测 · 状态：**已建仓并上线** · 仓库：<https://github.com/bluesky8318/dsh-workbench-me>
+
+## 0. 一句话
+
+一个公开仓库，放几个 DSH 插件索引源。每个索引源就是「插件 → 发现」里的一个「插件索引源」地址。每个插件另有一页说明，写清楚它是做什么的、我固定在哪个版本、已知的坑、推荐配置。
+
+它解决两件事：
+
+- 插件卸载后想装回来，找不到当时装的是哪一个、哪个版本。
+- 新装 DSH 时，收藏过的好插件想不起来都有哪些。
+
+## 1. 用起来只有三步
+
+1. 在 DSH「发现」页添加索引源地址（地址见 [README](../README.md)）。
+2. 想装哪个点哪个。DSH 按索引里写明的版本安装。
+3. 想知道为什么装它、装完怎么配，点卡片上的主页链接，进到这个仓库的说明页。
+
+要收一个新插件：在对应的 JSON 里加一段，再建一页说明，提交。
+
+## 2. 仓库结构
+
+```text
+dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目录
+├── README.md                     索引源地址、新机恢复、两张清单
+├── index.html                    访问站点根路径时跳回仓库
+├── .nojekyll                     让 Pages 原样发布文件
+├── indexes/                      索引源：一个文件就是一个「插件索引源」
+│   ├── picks.json                我的推荐
+│   └── favorites.json            我的收藏
+├── plugin-notes/                 插件的说明，不是插件本身。一个插件一个目录，目录名就是包名
+│   ├── dsh-context/
+│   │   └── README.md
+│   └── dsh-plugin-zn-agent-client/
+│       ├── README.md
+│       └── config.patch.yml      可选：推荐配置，能直接粘进 profile
+└── docs/                         仓库自己的文档
+    ├── DESIGN.md                 本文
+    ├── design-overview.html      本文的一页图解
+    ├── INDEX-FORMAT.md           索引格式速查
+    └── dsh-settings.patch.yml    DSH 自带功能的推荐设置
+```
+
+原则：DSH 会读的只有 `indexes/` 下的 JSON。其余都是给人看的。根目录不再增加文件，内容只往 `indexes/`、`plugin-notes/`、`docs/` 里长。
+
+### 2.1 每个路径放什么
+
+| 路径 | 放什么 | 什么时候改 |
+| --- | --- | --- |
+| `indexes/picks.json` | 我的推荐：8 个插件，各一个版本 | 收进或移出一个插件；升级固定版本 |
+| `indexes/favorites.json` | 我的收藏：8 个插件，各一个版本 | 同上 |
+| `plugin-notes/<包名>/README.md` | 它做什么、固定版本、已知的坑、装完还要做 | 收录时；用出新体会时 |
+| `plugin-notes/<包名>/config.patch.yml` | 可选。能直接粘进 profile 的推荐配置 | 推荐配置变了时 |
+| `docs/dsh-settings.patch.yml` | DSH 自带界面的推荐设置 | 设置变了时 |
+| `docs/INDEX-FORMAT.md` | 字段表、两种来源的模板、常见被拒原因 | DSH 改索引格式时 |
+| `index.html` | 跳回仓库 | 不用改 |
+| `.nojekyll` | 空文件 | 不用改 |
+
+### 2.2 这些文件怎么串起来
+
+- 索引里的 `homepage` 指向 `plugin-notes/<包名>/README.md` 在 GitHub 上的页面。DSH 详情页的「主页」就是它。
+- 说明页里写「推荐配置」。同目录的 `config.patch.yml` 是能直接粘贴的那一份。
+- `config.patch.yml` 粘进 `~/.dsh/profiles/<profile>/cordis.patch.yml`。
+- 详情页里的长文不是我们写的。DSH 按索引里那一个版本，自己从 npm CDN 或 GitHub 仓库读插件包里的 README。
+- 卡片图标用绝对地址，指向 jsDelivr 上按版本固定的插件自带图标。
+
+### 2.3 命名规则
+
+- 索引文件名随意，DSH 只看地址。用上以后不要再改名，否则每台机器都要重新添加。
+- `plugin-notes/` 下的目录名就是包名，一个字符不差。带作用域的照写，例如 `plugin-notes/@michengai/dsh-btw/`。
+- 新增一个清单：新增一个 `indexes/<清单名>.json`，并在 README 登记地址。
+- 链接一律用 `blob` 页面地址，不用 raw 地址。
+
+### 2.4 两个目录名的理由
+
+- `indexes/`：DSH 自己的叫法是「索引源」，配置项也叫 `indexes`。
+- `plugin-notes/`：里面是说明、已知的坑、推荐配置，没有插件代码。没有简写成 `notes/`，是为了和 `docs/` 区分开。
+
+### 2.5 刻意不放的东西
+
+- 没有 `package.json`，不声明 `dsh.bundle`。这个仓库不是插件。
+- 没有构建步骤，没有 `dist/`。`indexes/*.json` 就是源文件，直接手改。
+- 没有密钥和本机路径。仓库是公开的，Pages 还会把整个仓库原样发布。
+- 没有第三方插件的代码、整份 README 或图标文件。只放链接和自己写的说明。
+
+### 2.6 方案怎么演变到这一步
+
+| 版本 | 改了什么 | 原因 |
+| --- | --- | --- |
+| v0.1 到 v0.3 | 仓库里放 YAML，用脚本生成 `index.json` | 想让清单和配置有结构。但多出一层流水线，不看文档就看不懂仓库 |
+| v0.4 | 去掉 YAML、生成器和构建，直接手写 JSON | 收藏只是「发现」页里的几个索引源，越直接越好 |
+| v0.5 | 根目录放 `picks.json`、`favorites.json`，说明页放 `plugins/` | 过渡版本 |
+| v0.6 | 索引移进 `indexes/`；`plugins/` 改名 `plugin-notes/` | 清单会越来越多，不该堆在根目录；`plugins/` 放的是描述，不是插件 |
+
+仓库名的候选过程：`dsh-shelf`（npm 上已被占用）→ `dsh-plugin-lists` → 定名 `dsh-workbench-me`。名字里带「workbench」的 DSH 项目多数是可安装的界面插件，所以 README 首行写明「这不是插件」。
+
+## 3. 一个索引源长什么样
+
+`indexes/picks.json` 的骨架，节选一条真实的插件，省略了 `metadata` 分组和部分字段。完整字段见 [INDEX-FORMAT.md](INDEX-FORMAT.md)。
+
+```json
+{
+  "format": 1,
+  "title": { "en": "My picks", "zh": "我的推荐" },
+  "plugins": [
+    {
+      "name": "dsh-context",
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-context@0.87.1/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-context/README.md",
+      "repository": { "url": "https://github.com/bowenliang123/dsh-context" },
+      "metadata": { "category": "context" },
+      "versions": [
+        {
+          "version": "0.87.1",
+          "publishTimestamp": 1795371681,
+          "source": { "type": "npm" },
+          "engines": { "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1" }
+        }
+      ]
+    }
+  ]
+}
+```
+
+没发布到 npm 的插件用 git 来源。下面是 `favorites.json` 里 `dsh-plugin-documd` 的 `versions`：
+
+```json
+"versions": [
+  {
+    "version": "1.0.1",
+    "publishTimestamp": 1794066017,
+    "source": {
+      "type": "git",
+      "url": "https://github.com/bluesky8318/dsh-plugin-documd",
+      "commit": "7c58e364b90f40739ef191e677f6f502e3abbd59"
+    }
+  }
+]
+```
+
+## 4. 一个插件目录长什么样
+
+以 `plugin-notes/dsh-plugin-zn-agent-client/` 为例。`README.md` 的结构：
+
+```text
+# ACP 调用本机 CLI agent（`dsh-plugin-zn-agent-client`）      名称，加一句话
+清单、固定版本、仓库、主页、许可证、DSH 范围、我 profile 里的状态   一张表
+## 它做什么
+## 推荐配置                          没有推荐配置就不写这一节
+## 已知的坑
+## 装完还要做                        没有就不写
+```
+
+同目录的 `config.patch.yml`，开头几行：
+
+```yaml
+# dsh-plugin-zn-agent-client 0.3.0 的推荐配置
+# 抄自我的 profile desktop（DSH 0.2.2-rc.5，2026-11-26）。
+# 用法：把下面这个条目追加到 ~/.dsh/profiles/<profile>/cordis.patch.yml 的数组末尾。
+- id: dsh-plugin-zn-agent-client
+  config:
+    defaultAgent: qoder
+    autoAllowPermissions: true
+    logEvents: false
+```
+
+规则：
+
+- `id` 必须和 DSH 配置树里的条目 id 一致。片段都从 profile 里抄，不凭记忆写。
+- 选项都放在 `config:` 下面。写在上一层会被悄悄忽略。
+- 不放密钥。需要密钥的配置，只写做法。
+- 装完还要做的事（批准构建脚本、放行版本等）写在 README，不写进 patch。
+- 没有推荐配置的插件，目录里只有 `README.md`。
+
+## 5. 地址
+
+2026-11-26 建仓后在本机实测。本机走代理，不代表国内直连。
+
+| 渠道 | 地址 | 实测 | 结论 |
+| --- | --- | --- | --- |
+| GitHub Pages | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/<清单>.json` | 200，0 跳转，1.8 到 7.2 秒 | 主用 |
+| jsDelivr 镜像 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json` | 200，0 跳转，1.4 到 1.9 秒 | 备用。边缘缓存最长 12 小时 |
+| raw.githubusercontent.com | `https://raw.githubusercontent.com/bluesky8318/dsh-workbench-me/main/indexes/<清单>.json` | 200，0 跳转，0.8 秒 | 可用。国内直连差 |
+| `bluesky8318.github.io` | Pages 默认域名 | 301 到自定义域 | 不可用 |
+| unpkg、npmmirror 文件接口 | npm 包镜像 | 302 | 不可用 |
+
+说明：
+
+- 账号的用户站绑了自定义域 `blog.zeronote.org.cn`，所以默认域名会 301。DSH 拒绝重定向。
+- [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。建仓后实测通过。
+- Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。提交后最迟约 20 分钟生效。
+- 索引源按 profile 保存。新建 profile 或换机器，要重新添加。
+
+## 6. 写索引要知道的规则
+
+1. 一个文件就是一个索引源。任何一处不合规，DSH 拒掉整个文件，并在「发现 → 管理索引源」里给出原因和出错路径。
+2. 地址必须直接返回 2xx，不能重定向。要写到 `.json` 文件本身，目录地址不行。
+3. 索引源按 profile 保存，不是全局。
+4. 详情页的长文来自插件包自带的 README。索引里只有 `description`、`homepage`、`repository` 是我们自己写的。
+5. 索引只决定装哪个版本。装好以后的更新提示来自 npm。
+6. 不声明 `dsh.bundle`。README 首行写明「这不是插件」。
+7. 文件名随意，连扩展名都不要求。`index.json` 只是输入框里的示例。这一点对照本机安装的 DSH 0.2.2-rc.5 代码确认过。
+8. 地址一旦用上就别改。改名等于换了一个索引源。
+
+## 7. 现有插件归类
+
+两个清单都锁定版本，每个插件只列一个版本。归类已按此落地，还可以调整。
+
+| 清单 | 插件 | 固定版本 | 来源 |
+| --- | --- | --- | --- |
+| 推荐 | dshmarket | 1.84.1 | npm |
+| 推荐 | billion-context | 0.1.216 | npm |
+| 推荐 | dsh-context | 0.87.1 | npm（npm 上最新是 0.87.2） |
+| 推荐 | dsh-prompt | 0.4.41 | npm |
+| 推荐 | dsh-plugin-zn-agent-client | 0.3.0 | git，我自己的仓库 |
+| 推荐 | dsh-better-sidebar | 0.33.0 | npm |
+| 推荐 | dsh-herdr | 0.1.0 | git |
+| 推荐 | @michengai/dsh-btw | 1.4.3 | npm |
+| 收藏 | @michengai/dsh-skills-manager | 1.5.5 | npm |
+| 收藏 | @michengai/dsh-archive-manager | 1.5.0 | npm |
+| 收藏 | @getnote/dsh-plugin | 0.2.0 | npm |
+| 收藏 | ds-bot | 0.3.10 | npm |
+| 收藏 | dsh-guizang-design | 0.1.4 | npm |
+| 收藏 | dsh-media-desk | 2.7.2 | npm |
+| 收藏 | dsh-obsidian-bridge | 0.1.18 | npm |
+| 收藏 | dsh-plugin-documd | 1.0.1 | git，我自己的仓库 |
+
+有推荐配置的三个：`dsh-plugin-zn-agent-client`、`@michengai/dsh-skills-manager`（禁用条目）、DSH 自带界面（`docs/dsh-settings.patch.yml`）。
+
+## 8. 可选的小工具（现在不做）
+
+- **提交时校验。** 用官方校验器 `@deepseek-ai/dsh-plugin-market-index` 跑一遍 `parseMarketIndex`。这次是在仓库外的临时目录里手动跑的。加插件变频繁后，再加 `tools/validate.mjs` 和一个 GitHub Action。
+- **从 profile 导入初稿。** 这次用一次性脚本从本机 profile 生成了初稿，脚本没有入库。原因见 2.5：仓库不放工具。
+- **把配置做成可直接安装的配置包。** 等粘贴方式用出问题再说。
+
+## 9. 对现有 GitHub 配置的影响
+
+没有影响。
+
+- 只新增一个仓库和它自己的 Pages 开关。不碰现有的仓库、全局 git 配置和 gh 登录。
+- 不要往这个仓库放 `CNAME` 文件。它是唯一可能影响博客域名的东西。
+- 提交邮箱和其它仓库一样，公开可见。新仓库用 `main` 分支。
+
+## 10. 落地记录（2026-11-26）
+
+做了什么：
+
+- 建仓 `bluesky8318/dsh-workbench-me`，公开，`main` 分支。本地克隆在工作区目录下，和其它仓库并列。
+- 首个提交 `c38baf1`：两个索引、16 个说明页、2 个配置片段、`INDEX-FORMAT.md`、`dsh-settings.patch.yml`。随后加入 README、`index.html` 和本文。
+- Pages：Deploy from a branch，`main` 的根目录，证书已签发。
+
+验证过什么：
+
+- 官方校验器 `@deepseek-ai/dsh-plugin-market-index@0.2.1-alpha.4`：`parseMarketIndex` 对两个文件都通过。Pages、jsDelivr、raw 三种地址各跑了一遍。
+- 安装目标：npm 来源得到 `name@version`，git 来源得到 `git+https://github.com/<owner>/<repo>.git#<commit>`。
+- 10 个图标地址、16 个说明页链接都能打开。
+- Pages 上的两个文件和仓库里的逐字节一致。
+
+还没做的：
+
+1. 在 DSH「发现」页添加两个地址，并挑一个插件卸载再装回，走一遍流程。
+2. 确认 16 个插件的归类。
+3. 说明页现在以基础说明为主。「我的心得」用到再补。
