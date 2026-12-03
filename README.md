@@ -10,33 +10,35 @@
 
 DSH → 插件 → 发现 → 添加索引源，粘贴地址。看不到「发现」页时，先在「插件 → 实验性插件」里打开「自定义插件索引」。
 
-| 清单 | 地址（jsDelivr 镜像） | 本机实测（2026-11-26） |
+| 清单 | 地址（GitHub Pages） | 本机实测（2026-12-03） |
 | --- | --- | --- |
-| 我的推荐 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/picks.json` | 200，0 跳转，0.6 到 1.9 s |
-| 我的收藏 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/favorites.json` | 200，0 跳转，0.6 到 1.9 s |
+| 我的推荐 | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/picks.json` | 200，0 跳转，1.2 到 1.7 s |
+| 我的收藏 | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/favorites.json` | 200，0 跳转，1.4 到 4.5 s |
 
 在浏览器里打开这两个地址，看到的是以 `"format": 1` 开头的 JSON，和仓库 `indexes/` 里的文件逐字节相同。
 
-jsDelivr 打不开时，换 GitHub Pages 的地址，文件是同一份：
+Pages 打不开时，换 jsDelivr 镜像的地址，文件是同一份。它有缓存，提交后不会马上变，见下面「jsDelivr 备用地址的缓存」：
 
-| 清单 | 备用地址 |
+| 清单 | 备用地址（jsDelivr 镜像） |
 | --- | --- |
-| 我的推荐 | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/picks.json` |
-| 我的收藏 | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/favorites.json` |
+| 我的推荐 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/picks.json` |
+| 我的收藏 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/favorites.json` |
 
 注意：
 
-- 加进 DSH 的只有「索引源地址」表里的两个地址。一个清单加一个就够。
-- Pages 为什么只做备用：它在本机时好时坏。同一个 IP 上，`github.io` 域名能通，自定义域名 `blog.zeronote.org.cn` 会在连接后 5 秒被掐断，博客首页也一样。多半是本机代理对这个域名的分流规则导致的，换一个网络环境可能相反。两个地址都留着，哪个通用哪个。
+- 加进 DSH 的只有「索引源地址」表里的两个地址。一个清单加一个就够。之前加过 jsDelivr 地址的，先在「管理索引源」里删掉，再加 Pages 的，免得同一张清单加了两份。
+- Pages 为什么以前只做备用：本机时好时坏。同一个 IP 上，`github.io` 域名能通，自定义域名 `blog.zeronote.org.cn` 会在连接后 5 秒被掐断，博客首页也一样。多半是本机代理对这个域名的分流规则导致的，换一个网络环境可能相反。2026-12-03 复测是通的；jsDelivr 的缓存问题反而更实际（见下），所以改回 Pages 主用。两个地址都留着，哪个通用哪个。
 - 索引地址必须直接返回 2xx，不能跳转。`bluesky8318.github.io/...` 会 301，不要用。
-- 提交后 Pages 约 10 分钟内生效，DSH 自己还会再缓存 10 分钟。
+- 提交后 Pages 构建 30 秒左右，CDN 缓存 10 分钟，DSH 自己再缓存 10 分钟。所以一次提交最多二十来分钟生效；点 DSH 里的刷新可以跳过最后那 10 分钟。
 - 索引源按 profile 保存。新建 profile 或换机器，要重新添加。
 
-### 刷新 jsDelivr 缓存（可选）
+### jsDelivr 备用地址的缓存
 
-jsDelivr 是镜像，有缓存，提交后最迟 12 小时生效（响应头 `s-maxage=43200`）。等不及时就手动刷新：把索引地址里的 `cdn.jsdelivr.net` 换成 `purge.jsdelivr.net`，其余不变，在浏览器里打开。
+jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s-maxage=43200`），浏览器还会自己缓存 7 天（`max-age=604800`）。所以提交之后打开它，看到的很可能还是旧文件。浏览器的硬刷新只能跳过浏览器自己的那份，跳不过 CDN 的。
 
-刷新地址返回的是一小段执行结果，`"status": "finished"` 表示缓存已清。它不是索引内容，不能加进 DSH。
+手动清缓存：把地址里的 `cdn.jsdelivr.net` 换成 `purge.jsdelivr.net`，其余不变，在浏览器里打开。返回的 `"status": "finished"` 只说明请求被受理了，不保证每个节点都清掉。2026-12-03 实测：清了两次，5 个节点里仍有 3 个是旧文件。这个地址返回的是刷新结果，不是索引内容，不能加进 DSH。
+
+想确认一次提交有没有上去，不要看 `@main`。用按提交号固定的地址，例如 `.../dsh-workbench-me@<提交号>/indexes/favorites.json`，它内容不变，不会被缓存成旧版本；或者直接看 Pages 的地址。
 
 ## 新机恢复
 
@@ -125,7 +127,7 @@ DSH 会读的只有 `indexes/` 下的两个 JSON。其余都是给人看的。
 2. 想推荐它，再把同一段原样复制到 `indexes/picks.json`。先收藏，后推荐。
 3. 新建 `plugin-notes/<包名>/README.md`，把索引里的 `homepage` 指向它。目录名就是包名，带作用域的也要写全。
 4. 有推荐配置，就在同目录加 `config.patch.yml`，并给索引里的插件加上 `has-config` 标签。
-5. 提交。网页版由 GitHub Pages 自动渲染，不用额外操作。等缓存过期，DSH 里就能看到。
+5. 提交。网页版和索引源都由 GitHub Pages 自动发布，不用额外操作。DSH 里等十几分钟就能看到（Pages 缓存 10 分钟，DSH 自己再缓存 10 分钟）。索引源如果用的是 jsDelivr 备用地址，最长要等 12 小时。
 
 任何一处写错，DSH 会拒掉整个索引，并在「发现 → 管理索引源」里给出原因和出错的路径。
 

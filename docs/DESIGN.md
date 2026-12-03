@@ -177,16 +177,16 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 | 渠道 | 地址 | 实测 | 结论 |
 | --- | --- | --- | --- |
-| jsDelivr 镜像 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json` | 两轮都是 200，0 跳转。0.6 到 1.9 秒，12 次全通 | 主用 |
-| GitHub Pages | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/<清单>.json` | 第一轮 200，0 跳转，1.8 到 7.2 秒。第二轮 12 次全断：连上后 5 秒被掐断 | 备用。时好时坏 |
+| jsDelivr 镜像 | `https://cdn.jsdelivr.net/gh/bluesky8318/dsh-workbench-me@main/indexes/<清单>.json` | 两轮都是 200，0 跳转。0.6 到 1.9 秒，12 次全通 | 备用（2026-12-03 起）。`@main` 有缓存，手动清也清不干净 |
+| GitHub Pages | `https://blog.zeronote.org.cn/dsh-workbench-me/indexes/<清单>.json` | 第一轮 200，0 跳转，1.8 到 7.2 秒。第二轮 12 次全断：连上后 5 秒被掐断。2026-12-03 复测 200，0 跳转，1.2 到 4.5 秒 | 主用（2026-12-03 起） |
 | raw.githubusercontent.com | `https://raw.githubusercontent.com/bluesky8318/dsh-workbench-me/main/indexes/<清单>.json` | 200，0 跳转，0.6 到 1.1 秒 | 可用。国内直连差 |
 | `bluesky8318.github.io` | Pages 默认域名 | 301 到自定义域 | 不可用 |
 | unpkg、npmmirror 文件接口 | npm 包镜像 | 302 | 不可用 |
 
 说明：
 
-- **Pages 为什么时好时坏。** 排查结果：域名的 DNS 正常（`blog.zeronote.org.cn` 是 `bluesky8318.github.io` 的别名）。连同一个 Pages IP，带 `github.io` 域名能通，带自定义域名就被掐断，博客首页同样打不开。HTTP 和 HTTPS 都一样。差别只在域名，多半是本机代理按域名分流，把这个域名走了直连。这是推断，没有改代理和 Pages 配置去验证。换一个网络环境可能相反，所以 Pages 地址留着当备用。
-- **jsDelivr 的代价是缓存。** 边缘缓存最长 12 小时（响应头 `s-maxage=43200`）。提交后想立刻生效，把索引地址里的 `cdn.jsdelivr.net` 换成 `purge.jsdelivr.net` 再打开，实测返回 `status: finished`。这个地址返回的是刷新结果，不是索引内容，不能当索引源。README 初版把它和索引地址并列成两条，点开后容易被误认成索引内容，所以改成了单独一节。
+- **Pages 为什么时好时坏。** 排查结果：域名的 DNS 正常（`blog.zeronote.org.cn` 是 `bluesky8318.github.io` 的别名）。连同一个 Pages IP，带 `github.io` 域名能通，带自定义域名就被掐断，博客首页同样打不开。HTTP 和 HTTPS 都一样。差别只在域名，多半是本机代理按域名分流，把这个域名走了直连。这是推断，没有改代理和 Pages 配置去验证。换一个网络环境可能相反，所以当时 Pages 地址留着当备用。2026-12-03 复测是通的，改成 Pages 主用、jsDelivr 备用。
+- **jsDelivr 的代价是缓存，而且清不干净。** 边缘缓存最长 12 小时（响应头 `s-maxage=43200`），浏览器还会缓存 7 天（`max-age=604800`）。`purge.jsdelivr.net` 返回 `status: finished` 只说明请求被受理。2026-12-03 实测：提交 `1319d11` 推上去之后清了两次，5 个节点里 `gcore`、`originfastly` 变了，`cdn`、`fastly`、`testingcf` 一个多小时后还是旧文件。`fastly` 的响应头是 `x-cache: MISS, HIT`，上一层还留着旧副本。同一个地址，不同节点内容不一样，只能等 12 小时自然过期。这个索引的用途恰恰是通知新版本，所以改回 Pages 主用。按提交号固定的 jsDelivr 地址不受影响，图标用的就是这种。这个地址返回的是刷新结果，不是索引内容，不能当索引源。README 初版把它和索引地址并列成两条，点开后容易被误认成索引内容，所以改成了单独一节。
 - 账号的用户站绑了自定义域，所以默认域名会 301。DSH 拒绝重定向。
 - [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。
 - Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。
@@ -213,22 +213,22 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 | 清单 | 插件 | 固定版本 | 来源 |
 | --- | --- | --- | --- |
-| 推荐、收藏 | dshmarket | 1.84.1 | npm |
-| 推荐、收藏 | billion-context | 0.1.216 | npm |
-| 推荐、收藏 | dsh-context | 0.87.1 | npm（npm 上最新是 0.87.2） |
+| 推荐、收藏 | dshmarket | 1.86.0 | npm |
+| 推荐、收藏 | billion-context | 0.1.218 | npm |
+| 推荐、收藏 | dsh-context | 0.90.1 | npm |
 | 推荐、收藏 | dsh-prompt | 0.4.41 | npm |
 | 推荐、收藏 | dsh-plugin-zn-agent-client | 0.3.0 | git，我自己的仓库 |
 | 推荐、收藏 | dsh-better-sidebar | 0.33.0 | npm |
 | 推荐、收藏 | dsh-herdr | 0.1.0 | git |
-| 推荐、收藏 | @michengai/dsh-btw | 1.4.3 | npm |
-| 收藏 | @michengai/dsh-skills-manager | 1.5.5 | npm |
-| 收藏 | @michengai/dsh-archive-manager | 1.5.0 | npm |
-| 收藏 | @getnote/dsh-plugin | 0.2.0 | npm |
-| 收藏 | ds-bot | 0.3.10 | npm |
+| 推荐、收藏 | @michengai/dsh-btw | 1.4.4 | npm |
+| 收藏 | @michengai/dsh-skills-manager | 1.5.7 | npm |
+| 收藏 | @michengai/dsh-archive-manager | 1.5.1 | npm |
+| 收藏 | @getnote/dsh-plugin | 0.3.0 | npm |
+| 收藏 | ds-bot | 0.4.5 | npm |
 | 收藏 | dsh-guizang-design | 0.1.4 | npm |
 | 收藏 | dsh-media-desk | 2.7.2 | npm |
 | 收藏 | dsh-obsidian-bridge | 0.1.18 | npm |
-| 收藏 | dsh-plugin-documd | 1.0.1 | git，我自己的仓库 |
+| 收藏 | dsh-plugin-documd | 1.1.0 | git，我自己的仓库 |
 
 有推荐配置的三个：`dsh-plugin-zn-agent-client`、`@michengai/dsh-skills-manager`（禁用条目）、DSH 自带界面（`docs/dsh-settings.patch.yml`）。
 
@@ -270,3 +270,9 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 1. 在 DSH「发现」页添加两个地址，并挑一个插件卸载再装回，走一遍流程。
 2. 确认 16 个插件的归类。
 3. 说明页现在以基础说明为主。「我的心得」用到再补。
+
+## 11. 变更记录（2026-12-03）
+
+- 索引同步到本机在用的版本（提交 `1319d11`）：`dsh-plugin-documd` 1.0.1 → 1.1.0（git，提交 `bc00e45`，声明了 `engines.dsh: >=0.2.1-rc.5`）；8 个 npm 插件跟进到 npm 最新版，和本机装的一致。`dsh-plugin-zn-agent-client` 没变。两个索引用本机 DSH 0.2.2-rc.5 自带的 `parseMarketIndex` 校验通过。
+- 索引源主地址改回 Pages，jsDelivr 降为备用。原因见第 5 节「jsDelivr 的代价是缓存」：`@main` 在提交后一个多小时还是一半节点旧、一半新，purge 两次没清干净，浏览器还会缓存 7 天。Pages 当天复测：200，0 跳转，1.2 到 4.5 秒，提交后 32 秒构建完成，两个文件和仓库逐字节一致。
+- 已经加过 jsDelivr 地址的 DSH profile，要在「发现 → 管理索引源」里换成 Pages 的地址。索引源按 profile 保存，这一步只能手动做。
