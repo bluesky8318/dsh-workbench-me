@@ -5,10 +5,10 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.87.1` · npm 包 `dsh-context@0.87.1` |
+| 固定版本 | `0.90.1` · npm 包 `dsh-context@0.90.1` |
 | 仓库 | https://github.com/bowenliang123/dsh-context |
 | 许可证 | Apache-2.0 |
-| 声明的 DSH 范围 | `>=0.2.0-rc.2`、`>=0.2.1-rc.2`、`>=0.2.2-rc.1`，满足其一即可 |
+| 声明的 DSH 范围 | `>=0.2.0-rc.2`、`>=0.2.1-rc.2`、`>=0.2.2-rc.1`、`>=0.2.3-alpha.3`，满足其一即可 |
 | 验证环境 | DSH 0.2.2-rc.5 · 2026-11-26 |
 | 我 profile 里的状态 | 已启用 |
 
@@ -22,7 +22,7 @@ A DeepSeek Harness plugin for context insight and management, with context dashb
 
 ## 已知的坑
 
-- npm 上已经有 0.87.2；这里固定在我实际在用的 0.87.1。想跟进新版，改 `version` 和 `publishTimestamp` 两处。
+- 0.90.1 是 npm 当前最新版，和本机在用的一致。想跟进新版，改 `version` 和 `publishTimestamp`，并核对 `engines.dsh`。
 
 ## 装完还要做
 

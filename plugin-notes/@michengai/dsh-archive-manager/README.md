@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 清单 | 「我的收藏」 |
-| 固定版本 | `1.5.0` · npm 包 `@michengai/dsh-archive-manager@1.5.0` |
+| 固定版本 | `1.5.1` · npm 包 `@michengai/dsh-archive-manager@1.5.1` |
 | 仓库 | https://github.com/MichengAI/dsh-archive-manager |
 | 许可证 | Apache-2.0 |
 | 声明的 DSH 范围 | `>=0.2.2-rc.1 <0.3.0-0` |

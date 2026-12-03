@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.1.216` · npm 包 `billion-context@0.1.216` |
+| 固定版本 | `0.1.218` · npm 包 `billion-context@0.1.218` |
 | 仓库 | https://github.com/ranxianglei/billion-context |
 | 许可证 | 未声明 |
 | 声明的 DSH 范围 | 未声明 |
