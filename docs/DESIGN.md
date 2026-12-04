@@ -229,7 +229,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 | 收藏 | dsh-guizang-design | 0.1.4 | npm |
 | 收藏 | dsh-media-desk | 2.7.2 | npm |
 | 收藏 | dsh-obsidian-bridge | 0.1.18 | npm |
-| 收藏 | dsh-plugin-documd | 1.1.0 | git，我自己的仓库 |
+| 收藏 | dsh-plugin-zn-documd | 2.0.0 | git，我自己的仓库 |
 | 推荐、收藏 | dsh-mobile-plugin | 0.5.159 | npm |
 
 有推荐配置的三个：`dsh-plugin-zn-agent-client`、`@michengai/dsh-skills-manager`（禁用条目）、DSH 自带界面（`docs/dsh-settings.patch.yml`）。
@@ -286,3 +286,4 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 脚本的边界：不验证新版本能不能用；「验证环境」「已知的坑」不动；文档格式对不上时只警告。GitHub 定时任务在仓库 60 天没有提交后会被停用。
 - 第一次真实运行（2026-12-04 11:16，手动触发）：查出 `@getnote/dsh-plugin` 0.3.0 → 0.4.0、`ds-bot` 0.4.5 → 0.4.6，校验通过后提交 `b5d37b0`（4 个文件，8 行），41 秒后 Pages 构建完成，线上两个 JSON 和仓库逐字节一致，网页版的清单表和说明页同步更新。
 - 新增插件 `dsh-mobile-plugin`（AI-HUB 移动端插件）：本机 2026-12-04 装上并启用，索引固定 `0.5.159`（npm，`engines.dsh: >=0.2.0-0`），同时进了推荐和收藏，归类放在 agent。npm 上当天已有 0.5.160；插件自己默认会自动更新，所以本机装的版本可能比索引新。
+- `dsh-plugin-documd` 1.1.0 改名为 `dsh-plugin-zn-documd` 2.0.0，显示名改为「Zn docu.md 预览」，GitHub 仓库同步改为 `bluesky8318/dsh-plugin-zn-documd`。收藏索引固定提交 `755a344`，说明页目录同步改名。包名也是 Cordis 配置 id，旧配置不会自动迁移；旧 localStorage 键、路由和 kind 保持兼容。

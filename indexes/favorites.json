@@ -628,25 +628,27 @@
       ]
     },
     {
-      "name": "dsh-plugin-documd",
-      "title": "docu.md 文件预览",
+      "name": "dsh-plugin-zn-documd",
+      "title": "Zn docu.md 预览",
       "description": {
-        "en": "Right-sidebar file preview for DeepSeek Harness (dsh), rendering Markdown and code with the docu.md engine inside a sandboxed iframe.",
-        "zh": "右侧栏文件预览：在沙箱 iframe 里用 docu.md 引擎渲染 Markdown 和代码。"
+        "en": "File preview for DeepSeek Harness (dsh), rendering Markdown, code and diagrams with the docu.md engine in the conversation view or right sidebar.",
+        "zh": "文件预览：在会话视图或右侧栏，用 docu.md 引擎渲染 Markdown、代码与图表。"
       },
       "author": "bluesky8318",
-      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-documd@bc00e45b6bcf4e05d4565ae0f2dc850b3f65f768/icon.svg",
-      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-plugin-documd/README.md",
+      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-zn-documd@755a34466e2e6494f0c452679dd13b7b6fc6d891/icon.svg",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-plugin-zn-documd/README.md",
       "repository": {
-        "url": "https://github.com/bluesky8318/dsh-plugin-documd"
+        "url": "https://github.com/bluesky8318/dsh-plugin-zn-documd"
       },
       "keywords": [
         "markdown",
         "preview",
+        "zn",
         "documd",
         "docu.md",
         "预览",
-        "侧栏"
+        "侧栏",
+        "会话视图"
       ],
       "metadata": {
         "category": "ui",
@@ -657,12 +659,12 @@
       },
       "versions": [
         {
-          "version": "1.1.0",
-          "publishTimestamp": 1796270707,
+          "version": "2.0.0",
+          "publishTimestamp": 1796374730,
           "source": {
             "type": "git",
-            "url": "https://github.com/bluesky8318/dsh-plugin-documd",
-            "commit": "bc00e45b6bcf4e05d4565ae0f2dc850b3f65f768"
+            "url": "https://github.com/bluesky8318/dsh-plugin-zn-documd",
+            "commit": "755a34466e2e6494f0c452679dd13b7b6fc6d891"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.5"

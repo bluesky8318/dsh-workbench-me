@@ -85,7 +85,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-guizang-design](plugin-notes/dsh-guizang-design/) | 0.1.4 | 歸藏设计 | 无 |
 | [dsh-media-desk](plugin-notes/dsh-media-desk/) | 2.7.2 | 新媒体创作台 | 无 |
 | [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/) | 0.1.18 | Obsidian 库工作台 | 无 |
-| [dsh-plugin-documd](plugin-notes/dsh-plugin-documd/) | 1.1.0 | docu.md 文件预览 | 无 |
+| [dsh-plugin-zn-documd](plugin-notes/dsh-plugin-zn-documd/) | 2.0.0 | Zn docu.md 预览 | 无 |
 | [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.159 | 手机远程控制 | 无 |
 
 ## 推荐配置怎么用
