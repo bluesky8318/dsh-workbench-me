@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       rebuild_pages:
-        description: "顺便请求一次 Pages 构建（没有更新时也执行）"
+        description: "强制请求一次 Pages 构建（Pages 没有跟着提交更新时用）"
         type: boolean
         default: false
 
@@ -63,12 +63,13 @@ jobs:
           git commit -F "$RUNNER_TEMP/commit-msg.txt"
           git push origin "HEAD:$GITHUB_REF_NAME"
 
+      # 平时不用这一步：推到 main 的提交会触发 Pages 自带的构建流程（2026-12-04 实测，
+      # 用 GITHUB_TOKEN 推的提交也会触发）。这里只在手动勾选 rebuild_pages 时强制重建一次。
       - name: 请求 Pages 构建
-        if: steps.update.outputs.updated == 'true' || inputs.rebuild_pages == true
+        if: inputs.rebuild_pages == true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # 用 GITHUB_TOKEN 推上去的提交不会再触发 Pages 自带的构建流程，所以这里自己请求一次。
           # 已经有构建在跑时接口返回 409，等它跑完就是新内容，不算失败。
           set +e
           OUT=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" 2>&1)

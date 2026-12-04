@@ -145,7 +145,7 @@ GitHub Actions 每天 08:00（北京时间）跑一次「跟进插件新版本�
 1. 读两个清单里的全部插件，查有没有新版本。npm 来源的看 npm registry 的 `latest`。git 来源的看它的 GitHub 仓库：最新的 release；没有 release，看最高的语义化版本 tag；都没有，看默认分支，要求 `package.json` 里的 `version` 比索引里的新。
 2. 有新版本就改 `indexes/` 下的两个 JSON：`version`、`publishTimestamp`（npm 的取发布时间，git 的取提交时间）、git 来源的 `commit` 和图标地址、`engines.dsh`。只升不降。
 3. 顺手改文档里的镜像：上面两张清单表，`plugin-notes/<包名>/README.md` 的「固定版本」「声明的 DSH 范围」两行。「验证环境」和「已知的坑」是人工记录，不动。
-4. 用 DSH 官方校验器 `@deepseek-ai/dsh-plugin-market-index` 检查两个 JSON，通过了才提交到 `main`，再请求一次 Pages 构建。校验不过就不提交。
+4. 用 DSH 官方校验器 `@deepseek-ai/dsh-plugin-market-index` 检查两个 JSON，通过了才提交到 `main`。校验不过就不提交。提交会触发 Pages 自带的构建，网页版和索引源随后更新。
 
 要知道的：
 

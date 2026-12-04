@@ -280,6 +280,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 ## 12. 变更记录（2026-12-04）
 
-- 加了自动跟进新版本的流程：`.github/workflows/update-indexes.yml` 每天 UTC 0 点（北京时间 8 点）跑 `tools/update-indexes.mjs`。npm 来源看 registry 的 `latest`，git 来源看 GitHub 的最新 release、最高的 tag 或默认分支，只升不降。有更新就改两个 JSON 和文档里的镜像（README 清单表、说明页的「固定版本」「声明的 DSH 范围」），用官方校验器 `@0.2.2-rc.5` 检查后以 `github-actions[bot]` 的身份提交，再手动请求一次 Pages 构建（用 `GITHUB_TOKEN` 推的提交不会触发 Pages 自带的流程）。
+- 加了自动跟进新版本的流程：`.github/workflows/update-indexes.yml` 每天 UTC 0 点（北京时间 8 点）跑 `tools/update-indexes.mjs`。npm 来源看 registry 的 `latest`，git 来源看 GitHub 的最新 release、最高的 tag 或默认分支，只升不降。有更新就改两个 JSON 和文档里的镜像（README 清单表、说明页的「固定版本」「声明的 DSH 范围」），用官方校验器 `@0.2.2-rc.5` 检查后以 `github-actions[bot]` 的身份提交。提交会触发 Pages 自带的构建流程（实测用 `GITHUB_TOKEN` 推的提交也会触发），所以平时不用手动请求构建；手动运行时可以勾 `rebuild_pages` 强制重建一次。
 - 为什么改主意放了工具：手动同步过一轮（第 11 节）之后，第二天就有两个 npm 插件又发了新版。`indexes/*.json` 仍然可以直接手改，脚本只是省掉每天去 16 个地方看一遍。
 - 脚本的边界：不验证新版本能不能用；「验证环境」「已知的坑」不动；文档格式对不上时只警告。GitHub 定时任务在仓库 60 天没有提交后会被停用。
+- 第一次真实运行（2026-12-04 11:16，手动触发）：查出 `@getnote/dsh-plugin` 0.3.0 → 0.4.0、`ds-bot` 0.4.5 → 0.4.6，校验通过后提交 `b5d37b0`（4 个文件，8 行），41 秒后 Pages 构建完成，线上两个 JSON 和仓库逐字节一致，网页版的清单表和说明页同步更新。
