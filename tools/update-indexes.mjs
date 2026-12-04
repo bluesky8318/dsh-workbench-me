@@ -407,10 +407,12 @@ if (updates.length > 0) {
   if (args['commit-msg-file']) writeFileSync(args['commit-msg-file'], message);
 }
 
+// 后面的步骤（校验、提交、Pages）只看有没有真的改文件。dry-run 里即使查到新版本也不算。
+const changed = updates.length > 0 && !DRY_RUN;
 if (process.env.GITHUB_OUTPUT) {
   appendFileSync(
     process.env.GITHUB_OUTPUT,
-    `updated=${updates.length > 0}\ncount=${updates.length}\nfailed=${count('failed')}\ndocs_problems=${docProblems.length}\n`,
+    `updated=${changed}\ncount=${updates.length}\nfailed=${count('failed')}\ndocs_problems=${docProblems.length}\n`,
   );
 }
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table}\n`);
