@@ -79,8 +79,8 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.4 | 旁问 | 无 |
 | [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.7 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
 | [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.5.1 | 会话归档管理 | 无 |
-| [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.3.0 | 得到大脑笔记 | 无 |
-| [ds-bot](plugin-notes/ds-bot/) | 0.4.5 | 常驻 Bot 团队 | 无 |
+| [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.4.0 | 得到大脑笔记 | 无 |
+| [ds-bot](plugin-notes/ds-bot/) | 0.4.6 | 常驻 Bot 团队 | 无 |
 | [dsh-guizang-design](plugin-notes/dsh-guizang-design/) | 0.1.4 | 歸藏设计 | 无 |
 | [dsh-media-desk](plugin-notes/dsh-media-desk/) | 2.7.2 | 新媒体创作台 | 无 |
 | [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/) | 0.1.18 | Obsidian 库工作台 | 无 |
