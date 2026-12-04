@@ -64,6 +64,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.33.0 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
 | [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.4 | 旁问 | 无 |
+| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.159 | 手机远程控制 | 无 |
 
 ### 我的收藏（`indexes/favorites.json`）
 
@@ -85,6 +86,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-media-desk](plugin-notes/dsh-media-desk/) | 2.7.2 | 新媒体创作台 | 无 |
 | [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/) | 0.1.18 | Obsidian 库工作台 | 无 |
 | [dsh-plugin-documd](plugin-notes/dsh-plugin-documd/) | 1.1.0 | docu.md 文件预览 | 无 |
+| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.159 | 手机远程控制 | 无 |
 
 ## 推荐配置怎么用
 

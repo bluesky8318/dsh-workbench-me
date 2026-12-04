@@ -368,6 +368,44 @@
           }
         }
       ]
+    },
+    {
+      "name": "dsh-mobile-plugin",
+      "title": "移动端插件",
+      "description": {
+        "en": "Connect your phone or tablet to this computer's DSH: conversations, file transfer and plugin management on mobile.",
+        "zh": "把手机、平板接上这台电脑的 DSH：对话、文件转发、插件管理都在手上。"
+      },
+      "author": "WNLUO",
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-mobile-plugin@0.5.159/icon.png",
+      "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-mobile-plugin/README.md",
+      "repository": {
+        "url": "https://github.com/WNLUO/dsh-mobile-plugin"
+      },
+      "keywords": [
+        "mobile",
+        "remote-control",
+        "relay",
+        "手机",
+        "平板",
+        "远程"
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.5.159",
+          "publishTimestamp": 1796362383,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0"
+          }
+        }
+      ]
     }
   ]
 }

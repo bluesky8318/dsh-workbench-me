@@ -47,8 +47,8 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 | 路径 | 放什么 | 什么时候改 |
 | --- | --- | --- |
-| `indexes/picks.json` | 我的推荐：8 个插件，各一个版本 | 收进或移出一个插件；升级固定版本 |
-| `indexes/favorites.json` | 我的收藏：8 个插件，各一个版本 | 同上 |
+| `indexes/picks.json` | 我的推荐：9 个插件，各一个版本 | 收进或移出一个插件；升级固定版本 |
+| `indexes/favorites.json` | 我的收藏：17 个插件，各一个版本 | 同上 |
 | `plugin-notes/<包名>/README.md` | 它做什么、固定版本、已知的坑、装完还要做 | 收录时；用出新体会时 |
 | `plugin-notes/<包名>/config.patch.yml` | 可选。能直接粘进 profile 的推荐配置 | 推荐配置变了时 |
 | `docs/dsh-settings.patch.yml` | DSH 自带界面的推荐设置 | 设置变了时 |
@@ -191,7 +191,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 账号的用户站绑了自定义域，所以默认域名会 301。DSH 拒绝重定向。
 - [GitHub 文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)写明：用户站设了自定义域，同账号的项目站也挂在这个域下。建仓前两个 2013 年的老项目站返回「Site not found」，所以当时没有把 Pages 当作唯一地址。
 - Pages 的缓存是 600 秒，DSH 自己再缓存 10 分钟。
-- **网页版也走 Pages。** <https://blog.zeronote.org.cn/dsh-workbench-me/> 是 README 渲染出的首页，16 个说明页和 `docs/` 一并渲染。`indexes/*.json` 不经渲染，原样发布。做这件事的是 Pages 默认开着的几个 Jekyll 插件：没有 front matter 的 Markdown 也渲染，`README.md` 自动当目录首页，相对链接里的 `.md` 改写成 `.html`，标题取自第一个标题。仓库里只需要 `_config.yml`。
+- **网页版也走 Pages。** <https://blog.zeronote.org.cn/dsh-workbench-me/> 是 README 渲染出的首页，17 个说明页和 `docs/` 一并渲染。`indexes/*.json` 不经渲染，原样发布。做这件事的是 Pages 默认开着的几个 Jekyll 插件：没有 front matter 的 Markdown 也渲染，`README.md` 自动当目录首页，相对链接里的 `.md` 改写成 `.html`，标题取自第一个标题。仓库里只需要 `_config.yml`。
 - 索引源按 profile 保存。新建 profile 或换机器，要重新添加。
 
 ## 6. 写索引要知道的规则
@@ -210,7 +210,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 两个清单都锁定版本，每个插件只列一个版本。归类已按此落地，还可以调整。
 
-收藏是全集，共 16 个。推荐是其中实际在用的 8 个，同一段在两个文件里各有一份。
+收藏是全集，共 17 个。推荐是其中实际在用的 9 个，同一段在两个文件里各有一份。
 
 | 清单 | 插件 | 固定版本 | 来源 |
 | --- | --- | --- | --- |
@@ -230,6 +230,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 | 收藏 | dsh-media-desk | 2.7.2 | npm |
 | 收藏 | dsh-obsidian-bridge | 0.1.18 | npm |
 | 收藏 | dsh-plugin-documd | 1.1.0 | git，我自己的仓库 |
+| 推荐、收藏 | dsh-mobile-plugin | 0.5.159 | npm |
 
 有推荐配置的三个：`dsh-plugin-zn-agent-client`、`@michengai/dsh-skills-manager`（禁用条目）、DSH 自带界面（`docs/dsh-settings.patch.yml`）。
 
@@ -261,7 +262,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 - 官方校验器 `@deepseek-ai/dsh-plugin-market-index@0.2.1-alpha.4`：`parseMarketIndex` 对两个文件都通过。Pages、jsDelivr、raw 三种地址各跑了一遍。
 - 安装目标：npm 来源得到 `name@version`，git 来源得到 `git+https://github.com/<owner>/<repo>.git#<commit>`。
-- 10 个图标地址、16 个说明页链接都能打开。
+- 11 个图标地址、17 个说明页链接都能打开。
 - Pages 上的两个文件和仓库里的逐字节一致（第一轮实测）。Pages 构建状态是 `built`，对应最新提交。
 - 网页版：Pages 的 Jekyll 构建成功。首页、说明页和 `docs/` 都是渲染好的 HTML，标题取自各页第一个标题，每页有回首页的链接。`indexes/*.json` 不经渲染，和仓库里的逐字节一致。
 - jsDelivr 镜像上的 README 和索引已是最新提交的内容。`purge.jsdelivr.net` 刷新缓存的接口可用。
@@ -269,7 +270,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 还没做的：
 
 1. 在 DSH「发现」页添加两个地址，并挑一个插件卸载再装回，走一遍流程。
-2. 确认 16 个插件的归类。
+2. 确认 17 个插件的归类。
 3. 说明页现在以基础说明为主。「我的心得」用到再补。
 
 ## 11. 变更记录（2026-12-03）
@@ -284,3 +285,4 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 为什么改主意放了工具：手动同步过一轮（第 11 节）之后，第二天就有两个 npm 插件又发了新版。`indexes/*.json` 仍然可以直接手改，脚本只是省掉每天去 16 个地方看一遍。
 - 脚本的边界：不验证新版本能不能用；「验证环境」「已知的坑」不动；文档格式对不上时只警告。GitHub 定时任务在仓库 60 天没有提交后会被停用。
 - 第一次真实运行（2026-12-04 11:16，手动触发）：查出 `@getnote/dsh-plugin` 0.3.0 → 0.4.0、`ds-bot` 0.4.5 → 0.4.6，校验通过后提交 `b5d37b0`（4 个文件，8 行），41 秒后 Pages 构建完成，线上两个 JSON 和仓库逐字节一致，网页版的清单表和说明页同步更新。
+- 新增插件 `dsh-mobile-plugin`（AI-HUB 移动端插件）：本机 2026-12-04 装上并启用，索引固定 `0.5.159`（npm，`engines.dsh: >=0.2.0-0`），同时进了推荐和收藏，归类放在 agent。npm 上当天已有 0.5.160；插件自己默认会自动更新，所以本机装的版本可能比索引新。
