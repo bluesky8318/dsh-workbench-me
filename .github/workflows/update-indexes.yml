@@ -1,0 +1,83 @@
+name: 跟进插件新版本
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # UTC 0 点 = 北京时间 8 点。GitHub 的定时任务常晚几分钟到半小时。
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只检查，不改文件、不提交"
+        type: boolean
+        default: false
+      rebuild_pages:
+        description: "顺便请求一次 Pages 构建（没有更新时也执行）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-indexes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 检查新版本
+        id: update
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          FLAG=""
+          if [ "$DRY_RUN" = "true" ]; then FLAG="--dry-run"; fi
+          node tools/update-indexes.mjs $FLAG --commit-msg-file "$RUNNER_TEMP/commit-msg.txt"
+
+      - name: 用官方校验器检查
+        if: steps.update.outputs.updated == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/validator"
+          cp tools/validate-indexes.mjs "$RUNNER_TEMP/validator/"
+          cd "$RUNNER_TEMP/validator"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @deepseek-ai/dsh-plugin-market-index@0.2.2-rc.5
+          node validate-indexes.mjs "$GITHUB_WORKSPACE/indexes/picks.json" "$GITHUB_WORKSPACE/indexes/favorites.json"
+
+      - name: 提交
+        if: steps.update.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add indexes/picks.json indexes/favorites.json README.md plugin-notes
+          git commit -F "$RUNNER_TEMP/commit-msg.txt"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: 请求 Pages 构建
+        if: steps.update.outputs.updated == 'true' || inputs.rebuild_pages == true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 用 GITHUB_TOKEN 推上去的提交不会再触发 Pages 自带的构建流程，所以这里自己请求一次。
+          # 已经有构建在跑时接口返回 409，等它跑完就是新内容，不算失败。
+          set +e
+          OUT=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" 2>&1)
+          CODE=$?
+          set -e
+          if [ "$CODE" -eq 0 ]; then
+            echo "$OUT"
+          elif echo "$OUT" | grep -q "HTTP 409"; then
+            echo "已有 Pages 构建在跑，跳过。"
+          else
+            echo "$OUT"
+            exit 1
+          fi

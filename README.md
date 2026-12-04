@@ -48,7 +48,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 
 ## 清单
 
-两个清单都锁定版本：每个插件只列一个版本，DSH 卡片推荐的就是它。想升级，改 JSON 里的 `version` 和 `publishTimestamp`。
+两个清单都锁定版本：每个插件只列一个版本，DSH 卡片推荐的就是它。想升级，改 JSON 里的 `version` 和 `publishTimestamp`。平时不用手动改：每天 8 点有自动流程跟进新版本，见下面「自动跟进新版本」。
 
 **收藏是全集，推荐是子集。** 进了「我的推荐」的插件，一定也在「我的收藏」里；反过来不要求。这条只靠文档约束，仓库里没有脚本检查。
 
@@ -109,9 +109,15 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 ├── plugin-notes/                 插件的说明，不是插件本身：一个插件一个目录，目录名就是包名
 │   ├── dsh-context/
 │   │   └── README.md             它做什么、固定版本、已知的坑、装完还要做。也是网页版的一页
-│   └── dsh-plugin-zn-agent-client/
-│       ├── README.md
-│       └── config.patch.yml      可选：推荐配置，能直接粘进 profile 的 cordis.patch.yml
+│   ├── dsh-plugin-zn-agent-client/
+│   │   ├── README.md
+│   │   └── config.patch.yml      可选：推荐配置，能直接粘进 profile 的 cordis.patch.yml
+├── tools/                        维护索引的两个脚本，只用 Node 自带的模块
+│   ├── update-indexes.mjs        跟进每个插件的最新版本，改两个 JSON 和文档里的镜像
+│   └── validate-indexes.mjs      用 DSH 官方校验器检查索引，在 Actions 的临时目录里跑
+├── .github/
+│   └── workflows/
+│       └── update-indexes.yml    每天 8 点跑上面两个脚本，有更新就提交
 └── docs/                         仓库自己的文档
     ├── DESIGN.md                 设计方案
     ├── design-overview.html      设计方案的一页图解
@@ -119,7 +125,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
     └── dsh-settings.patch.yml    DSH 自带功能的推荐设置
 ```
 
-DSH 会读的只有 `indexes/` 下的两个 JSON。其余都是给人看的。
+DSH 会读的只有 `indexes/` 下的两个 JSON。`tools/` 和 `.github/` 是维护它们的，其余都是给人看的。
 
 ## 怎么加一个插件
 
@@ -128,12 +134,33 @@ DSH 会读的只有 `indexes/` 下的两个 JSON。其余都是给人看的。
 3. 新建 `plugin-notes/<包名>/README.md`，把索引里的 `homepage` 指向它。目录名就是包名，带作用域的也要写全。
 4. 有推荐配置，就在同目录加 `config.patch.yml`，并给索引里的插件加上 `has-config` 标签。
 5. 提交。网页版和索引源都由 GitHub Pages 自动发布，不用额外操作。DSH 里等十几分钟就能看到（Pages 缓存 10 分钟，DSH 自己再缓存 10 分钟）。索引源如果用的是 jsDelivr 备用地址，最长要等 12 小时。
+6. 版本号写当时的最新版就行。之后的升级由下面的自动流程跟进。
 
 任何一处写错，DSH 会拒掉整个索引，并在「发现 → 管理索引源」里给出原因和出错的路径。
+
+## 自动跟进新版本
+
+GitHub Actions 每天 08:00（北京时间）跑一次「跟进插件新版本」，做四件事：
+
+1. 读两个清单里的全部插件，查有没有新版本。npm 来源的看 npm registry 的 `latest`。git 来源的看它的 GitHub 仓库：最新的 release；没有 release，看最高的语义化版本 tag；都没有，看默认分支，要求 `package.json` 里的 `version` 比索引里的新。
+2. 有新版本就改 `indexes/` 下的两个 JSON：`version`、`publishTimestamp`（npm 的取发布时间，git 的取提交时间）、git 来源的 `commit` 和图标地址、`engines.dsh`。只升不降。
+3. 顺手改文档里的镜像：上面两张清单表，`plugin-notes/<包名>/README.md` 的「固定版本」「声明的 DSH 范围」两行。「验证环境」和「已知的坑」是人工记录，不动。
+4. 用 DSH 官方校验器 `@deepseek-ai/dsh-plugin-market-index` 检查两个 JSON，通过了才提交到 `main`，再请求一次 Pages 构建。校验不过就不提交。
+
+要知道的：
+
+- 想手动跑：仓库的 Actions 页 → 「跟进插件新版本」→ Run workflow。可以勾上「只检查，不改文件、不提交」先看结果，运行页上有一张每个插件的结果表。
+- 没有新版本时什么都不提交。
+- 某个插件查不到（仓库没了、npm 下架、API 额度用完）只在结果表里标「失败」，不影响其它插件；全部失败才算这次运行失败。
+- 文档里的格式对不上（比如清单行被改过）时索引照常更新，运行日志里有一条警告，提醒手动改。
+- 自动更新只跟版本号，不代表我在新版本上验证过。说明页的「验证环境」记录的仍是最后一次人工验证。
+- 提交人是 `github-actions[bot]`。我自己的 git 来源插件要被跟进，在 GitHub 上发 release 或打 `vX.Y.Z` 的 tag 就行。
+- GitHub 的定时任务常晚几分钟到半小时。仓库连续 60 天没有任何提交时，定时任务会被自动停用，要去 Actions 页面重新启用。
 
 ## 刻意不放的东西
 
 - 没有 `package.json`，不声明 `dsh.bundle`。这个仓库不是插件。
+- 没有依赖。`tools/` 下的两个脚本只用 Node 自带的模块；官方校验器只在 Actions 的临时目录里安装，仓库里没有 `node_modules`。
 - 没有本地的构建步骤。`indexes/*.json` 就是源文件，直接手改。网页版由 GitHub Pages 自带的 Jekyll 渲染，配置只有 `_config.yml`。
 - 没有密钥和本机路径。
 - 没有第三方插件的代码或整份 README，只有链接和自己写的说明。图标也只引用 jsDelivr 上按版本固定的地址。

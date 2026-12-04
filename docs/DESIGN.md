@@ -81,6 +81,7 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 没有本地的构建步骤，没有 `dist/`。`indexes/*.json` 就是源文件，直接手改。网页版由 GitHub Pages 自带的 Jekyll 渲染。
 - 没有密钥和本机路径。仓库是公开的，Pages 还会把整个仓库发布出去。
 - 没有第三方插件的代码、整份 README 或图标文件。只放链接和自己写的说明。
+- 2026-12-04 起多了 `tools/` 和 `.github/`：两个只用 Node 自带模块的脚本和定时任务，用来跟进插件的新版本。仍然没有 `package.json`、依赖和构建步骤。见第 12 节。
 
 ### 2.6 方案怎么演变到这一步
 
@@ -232,10 +233,10 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 
 有推荐配置的三个：`dsh-plugin-zn-agent-client`、`@michengai/dsh-skills-manager`（禁用条目）、DSH 自带界面（`docs/dsh-settings.patch.yml`）。
 
-## 8. 可选的小工具（现在不做）
+## 8. 可选的小工具
 
-- **提交时校验。** 用官方校验器 `@deepseek-ai/dsh-plugin-market-index` 跑一遍 `parseMarketIndex`。这次是在仓库外的临时目录里手动跑的。加插件变频繁后，再加 `tools/validate.mjs` 和一个 GitHub Action。
-- **从 profile 导入初稿。** 这次用一次性脚本从本机 profile 生成了初稿，脚本没有入库。原因见 2.5：仓库不放工具。
+- **提交时校验。** 2026-12-04 起有了：`tools/validate-indexes.mjs` 用官方校验器 `@deepseek-ai/dsh-plugin-market-index` 跑 `parseMarketIndex`，放在自动更新流程的最后一步，校验不过就不提交。平时手动提交不跑，要用的话在校验器装好的目录里运行它。
+- **从 profile 导入初稿。** 这次用一次性脚本从本机 profile 生成了初稿，脚本没有入库。当时的原因见 2.5：仓库不放工具。
 - **把配置做成可直接安装的配置包。** 等粘贴方式用出问题再说。
 
 ## 9. 对现有 GitHub 配置的影响
@@ -276,3 +277,9 @@ dsh-workbench-me/                 公开仓库，同时是 Pages 站点的根目
 - 索引同步到本机在用的版本（提交 `1319d11`）：`dsh-plugin-documd` 1.0.1 → 1.1.0（git，提交 `bc00e45`，声明了 `engines.dsh: >=0.2.1-rc.5`）；8 个 npm 插件跟进到 npm 最新版，和本机装的一致。`dsh-plugin-zn-agent-client` 没变。两个索引用本机 DSH 0.2.2-rc.5 自带的 `parseMarketIndex` 校验通过。
 - 索引源主地址改回 Pages，jsDelivr 降为备用。原因见第 5 节「jsDelivr 的代价是缓存」：`@main` 在提交后一个多小时还是一半节点旧、一半新，purge 两次没清干净，浏览器还会缓存 7 天。Pages 当天复测：200，0 跳转，1.2 到 4.5 秒，提交后 32 秒构建完成，两个文件和仓库逐字节一致。
 - 已经加过 jsDelivr 地址的 DSH profile，要在「发现 → 管理索引源」里换成 Pages 的地址。索引源按 profile 保存，这一步只能手动做。
+
+## 12. 变更记录（2026-12-04）
+
+- 加了自动跟进新版本的流程：`.github/workflows/update-indexes.yml` 每天 UTC 0 点（北京时间 8 点）跑 `tools/update-indexes.mjs`。npm 来源看 registry 的 `latest`，git 来源看 GitHub 的最新 release、最高的 tag 或默认分支，只升不降。有更新就改两个 JSON 和文档里的镜像（README 清单表、说明页的「固定版本」「声明的 DSH 范围」），用官方校验器 `@0.2.2-rc.5` 检查后以 `github-actions[bot]` 的身份提交，再手动请求一次 Pages 构建（用 `GITHUB_TOKEN` 推的提交不会触发 Pages 自带的流程）。
+- 为什么改主意放了工具：手动同步过一轮（第 11 节）之后，第二天就有两个 npm 插件又发了新版。`indexes/*.json` 仍然可以直接手改，脚本只是省掉每天去 16 个地方看一遍。
+- 脚本的边界：不验证新版本能不能用；「验证环境」「已知的坑」不动；文档格式对不上时只警告。GitHub 定时任务在仓库 60 天没有提交后会被停用。
