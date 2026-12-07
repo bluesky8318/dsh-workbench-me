@@ -129,8 +129,8 @@
       },
       "versions": [
         {
-          "version": "0.1.218",
-          "publishTimestamp": 1795960362,
+          "version": "0.1.219",
+          "publishTimestamp": 1796553305,
           "source": {
             "type": "npm"
           }
@@ -216,7 +216,7 @@
         "zh": "在 DSH 里通过 ACP 调用本机 CLI agent（Claude Code、Codex、Gemini CLI、opencode 等）。"
       },
       "author": "bluesky8318",
-      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-zn-agent-client@4a50f03e6eca33f4bbbcdd4699c1aaf13421984d/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-zn-agent-client@cb7e3e38ae7ad8e14f0fce655ffaa72f63323594/icon.svg",
       "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-plugin-zn-agent-client/README.md",
       "repository": {
         "url": "https://github.com/bluesky8318/dsh-plugin-zn-agent-client"
@@ -240,12 +240,12 @@
       },
       "versions": [
         {
-          "version": "0.3.0",
-          "publishTimestamp": 1795100079,
+          "version": "0.4.0",
+          "publishTimestamp": 1796613706,
           "source": {
             "type": "git",
             "url": "https://github.com/bluesky8318/dsh-plugin-zn-agent-client",
-            "commit": "4a50f03e6eca33f4bbbcdd4699c1aaf13421984d"
+            "commit": "cb7e3e38ae7ad8e14f0fce655ffaa72f63323594"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.3"
@@ -358,8 +358,8 @@
       },
       "versions": [
         {
-          "version": "1.4.4",
-          "publishTimestamp": 1795944458,
+          "version": "1.4.5",
+          "publishTimestamp": 1796604968,
           "source": {
             "type": "npm"
           },
@@ -396,8 +396,8 @@
       },
       "versions": [
         {
-          "version": "0.5.164",
-          "publishTimestamp": 1796494475,
+          "version": "0.5.166",
+          "publishTimestamp": 1796624550,
           "source": {
             "type": "npm"
           },

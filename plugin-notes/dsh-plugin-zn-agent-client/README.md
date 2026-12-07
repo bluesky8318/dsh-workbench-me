@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.3.0` · GitHub 仓库，固定到提交 `4a50f03`（标签 `v0.3.0`） |
+| 固定版本 | `0.4.0` · GitHub 仓库，固定到提交 `cb7e3e3`（标签 `v0.4.0`） |
 | 仓库 | https://github.com/bluesky8318/dsh-plugin-zn-agent-client |
 | 许可证 | MIT |
 | 声明的 DSH 范围 | `>=0.2.2-rc.3` |

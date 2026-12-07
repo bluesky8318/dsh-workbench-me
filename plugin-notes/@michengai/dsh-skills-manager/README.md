@@ -5,7 +5,7 @@ DSH Skills Manager：在 DSH 里统一加载、安全管理本机 Agent Skills�
 | | |
 |---|---|
 | 清单 | 「我的收藏」 |
-| 固定版本 | `1.5.7` · npm 包 `@michengai/dsh-skills-manager@1.5.7` |
+| 固定版本 | `1.5.8` · npm 包 `@michengai/dsh-skills-manager@1.5.8` |
 | 仓库 | https://github.com/MichengAI/dsh-skills-manager |
 | 许可证 | Apache-2.0 |
 | 声明的 DSH 范围 | `>=0.2.2-rc.1 <0.3.0-0` |
