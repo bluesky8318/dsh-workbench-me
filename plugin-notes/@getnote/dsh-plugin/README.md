@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 清单 | 「我的收藏」 |
-| 固定版本 | `0.5.1` · npm 包 `@getnote/dsh-plugin@0.5.1` |
+| 固定版本 | `0.6.0` · npm 包 `@getnote/dsh-plugin@0.6.0` |
 | 仓库 | https://github.com/iswalle/getnote-dsh-plugin |
 | 许可证 | 未声明 |
 | 声明的 DSH 范围 | 未声明 |

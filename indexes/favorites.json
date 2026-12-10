@@ -397,8 +397,8 @@
       },
       "versions": [
         {
-          "version": "1.5.8",
-          "publishTimestamp": 1796609283,
+          "version": "1.5.9",
+          "publishTimestamp": 1796833664,
           "source": {
             "type": "npm"
           },
@@ -470,8 +470,8 @@
       },
       "versions": [
         {
-          "version": "0.5.1",
-          "publishTimestamp": 1796800656,
+          "version": "0.6.0",
+          "publishTimestamp": 1796898236,
           "source": {
             "type": "npm"
           }
@@ -635,7 +635,7 @@
         "zh": "文件预览：在会话视图或右侧栏，用 docu.md 引擎渲染 Markdown、代码与图表。"
       },
       "author": "bluesky8318",
-      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-zn-documd@c50dc52eefddfffffc14ef63fa79fefdfb7d34f8/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/gh/bluesky8318/dsh-plugin-zn-documd@2a27c1fb8b5846dd6e11f33b7ec1aee6e3412cab/icon.svg",
       "homepage": "https://github.com/bluesky8318/dsh-workbench-me/blob/main/plugin-notes/dsh-plugin-zn-documd/README.md",
       "repository": {
         "url": "https://github.com/bluesky8318/dsh-plugin-zn-documd"
@@ -659,12 +659,12 @@
       },
       "versions": [
         {
-          "version": "2.1.0",
-          "publishTimestamp": 1796627717,
+          "version": "2.2.0",
+          "publishTimestamp": 1796820981,
           "source": {
             "type": "git",
             "url": "https://github.com/bluesky8318/dsh-plugin-zn-documd",
-            "commit": "c50dc52eefddfffffc14ef63fa79fefdfb7d34f8"
+            "commit": "2a27c1fb8b5846dd6e11f33b7ec1aee6e3412cab"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.5"
@@ -699,8 +699,8 @@
       },
       "versions": [
         {
-          "version": "0.5.174",
-          "publishTimestamp": 1796760205,
+          "version": "0.5.178",
+          "publishTimestamp": 1796899282,
           "source": {
             "type": "npm"
           },
