@@ -5,10 +5,10 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.5.180` · npm 包 `dsh-mobile-plugin@0.5.180` |
+| 固定版本 | `0.5.182` · npm 包 `dsh-mobile-plugin@0.5.182` |
 | 仓库 | https://github.com/WNLUO/dsh-mobile-plugin |
 | 许可证 | MIT |
-| 声明的 DSH 范围 | `>=0.2.0-0` |
+| 声明的 DSH 范围 | `>=0.2.0-0 || ^0.3.0-alpha.1` |
 | 验证环境 | DSH 0.2.2-rc.5 · 2026-12-04（本机装上并启用） |
 | 我 profile 里的状态 | 已启用 |
 

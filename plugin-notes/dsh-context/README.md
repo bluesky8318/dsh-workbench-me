@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.93.0` · npm 包 `dsh-context@0.93.0` |
+| 固定版本 | `0.94.0` · npm 包 `dsh-context@0.94.0` |
 | 仓库 | https://github.com/bowenliang123/dsh-context |
 | 许可证 | Apache-2.0 |
 | 声明的 DSH 范围 | `>=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.4` |
