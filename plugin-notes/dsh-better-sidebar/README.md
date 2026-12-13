@@ -5,10 +5,10 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.33.0` · npm 包 `dsh-better-sidebar@0.33.0` |
+| 固定版本 | `0.35.1` · npm 包 `dsh-better-sidebar@0.35.1` |
 | 仓库 | https://github.com/omdsh-dev/DSH-better-sidebar |
 | 许可证 | MIT |
-| 声明的 DSH 范围 | `>=0.2.2-rc.3 <0.3.0` |
+| 声明的 DSH 范围 | `>=0.3.0-rc.1 <0.4.0` |
 | 验证环境 | DSH 0.2.2-rc.5 · 2026-11-26 |
 | 我 profile 里的状态 | 已启用 |
 

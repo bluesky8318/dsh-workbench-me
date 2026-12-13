@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `0.5.182` · npm 包 `dsh-mobile-plugin@0.5.182` |
+| 固定版本 | `0.5.184` · npm 包 `dsh-mobile-plugin@0.5.184` |
 | 仓库 | https://github.com/WNLUO/dsh-mobile-plugin |
 | 许可证 | MIT |
 | 声明的 DSH 范围 | `>=0.2.0-0 || ^0.3.0-alpha.1` |
