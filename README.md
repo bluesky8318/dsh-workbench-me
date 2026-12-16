@@ -58,7 +58,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | --- | --- | --- | --- |
 | [dshmarket](plugin-notes/dshmarket/) | 1.88.3 | 可视化插件市场 | 无 |
 | [billion-context](plugin-notes/billion-context/) | 0.1.219 | 上下文压缩 | 无 |
-| [dsh-context](plugin-notes/dsh-context/) | 0.95.3 | 上下文面板 | 无 |
+| [dsh-context](plugin-notes/dsh-context/) | 0.96.0 | 上下文面板 | 无 |
 | [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.35.1 | 更好的侧栏 | 无 |
@@ -72,14 +72,14 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | --- | --- | --- | --- |
 | [dshmarket](plugin-notes/dshmarket/) | 1.88.3 | 可视化插件市场 | 无 |
 | [billion-context](plugin-notes/billion-context/) | 0.1.219 | 上下文压缩 | 无 |
-| [dsh-context](plugin-notes/dsh-context/) | 0.95.3 | 上下文面板 | 无 |
+| [dsh-context](plugin-notes/dsh-context/) | 0.96.0 | 上下文面板 | 无 |
 | [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.35.1 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
 | [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.8 | 旁问 | 无 |
 | [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.15 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
-| [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.8.3 | 会话归档管理 | 无 |
+| [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.9.0 | 会话归档管理 | 无 |
 | [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.6.1 | 得到大脑笔记 | 无 |
 | [ds-bot](plugin-notes/ds-bot/) | 0.4.13 | 常驻 Bot 团队 | 无 |
 | [dsh-guizang-design](plugin-notes/dsh-guizang-design/) | 0.1.4 | 歸藏设计 | 无 |
