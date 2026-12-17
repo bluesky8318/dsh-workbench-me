@@ -63,8 +63,8 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.35.1 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
-| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.8 | 旁问 | 无 |
-| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.194 | 手机远程控制 | 无 |
+| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.9 | 旁问 | 无 |
+| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.197 | 手机远程控制 | 无 |
 
 ### 我的收藏（`indexes/favorites.json`）
 
@@ -77,16 +77,16 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.35.1 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
-| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.8 | 旁问 | 无 |
-| [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.15 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
-| [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.9.0 | 会话归档管理 | 无 |
-| [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.6.1 | 得到大脑笔记 | 无 |
+| [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.4.9 | 旁问 | 无 |
+| [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.16 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
+| [@michengai/dsh-archive-manager](plugin-notes/@michengai/dsh-archive-manager/) | 1.10.0 | 会话归档管理 | 无 |
+| [@getnote/dsh-plugin](plugin-notes/@getnote/dsh-plugin/) | 0.7.0 | 得到大脑笔记 | 无 |
 | [ds-bot](plugin-notes/ds-bot/) | 0.4.13 | 常驻 Bot 团队 | 无 |
 | [dsh-guizang-design](plugin-notes/dsh-guizang-design/) | 0.1.4 | 歸藏设计 | 无 |
 | [dsh-media-desk](plugin-notes/dsh-media-desk/) | 2.7.2 | 新媒体创作台 | 无 |
 | [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/) | 0.1.18 | Obsidian 库工作台 | 无 |
 | [dsh-plugin-zn-documd](plugin-notes/dsh-plugin-zn-documd/) | 2.2.0 | Zn docu.md 预览 | 无 |
-| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.194 | 手机远程控制 | 无 |
+| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.197 | 手机远程控制 | 无 |
 
 ## 推荐配置怎么用
 
