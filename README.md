@@ -61,7 +61,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-context](plugin-notes/dsh-context/) | 0.99.0 | 上下文面板 | 无 |
 | [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
-| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.35.1 | 更好的侧栏 | 无 |
+| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.36.0 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
 | [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.5.0 | 旁问 | 无 |
 | [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.209 | 手机远程控制 | 无 |
@@ -75,7 +75,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-context](plugin-notes/dsh-context/) | 0.99.0 | 上下文面板 | 无 |
 | [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
-| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.35.1 | 更好的侧栏 | 无 |
+| [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.36.0 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
 | [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.5.0 | 旁问 | 无 |
 | [@michengai/dsh-skills-manager](plugin-notes/@michengai/dsh-skills-manager/) | 1.5.20 | Skills 管理器 | [有](plugin-notes/@michengai/dsh-skills-manager/config.patch.yml) |
