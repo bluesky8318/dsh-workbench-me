@@ -5,11 +5,11 @@ DSH 可视化插件市场：浏览、搜索社区插件，一键安装。
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `1.88.8` · npm 包 `dshmarket@1.88.8` |
+| 固定版本 | `1.88.10` · npm 包 `dshmarket@1.88.10` |
 | 仓库 | https://github.com/dsh-market/dsh-market |
 | 主页 | https://dshmarket.com |
 | 许可证 | 未声明 |
-| 声明的 DSH 范围 | 未声明 |
+| 声明的 DSH 范围 | `>=0.1.0-rc.7` |
 | 验证环境 | DSH 0.2.2-rc.5 · 2026-11-26 |
 | 我 profile 里的状态 | 已启用 |
 
