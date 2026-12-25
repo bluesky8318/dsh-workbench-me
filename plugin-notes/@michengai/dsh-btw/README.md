@@ -5,7 +5,7 @@ DSH 一次性只读旁问插件：基于当前上下文回答，独立气泡，�
 | | |
 |---|---|
 | 清单 | 「我的推荐」 |
-| 固定版本 | `1.5.1` · npm 包 `@michengai/dsh-btw@1.5.1` |
+| 固定版本 | `1.6.0` · npm 包 `@michengai/dsh-btw@1.6.0` |
 | 仓库 | https://github.com/MichengAI/dsh-btw |
 | 许可证 | Apache-2.0 |
 | 声明的 DSH 范围 | `>=0.2.2-rc.1 <0.5.0-0` |
