@@ -58,13 +58,13 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | --- | --- | --- | --- |
 | [dshmarket](plugin-notes/dshmarket/) | 1.89.1 | 可视化插件市场 | 无 |
 | [billion-context](plugin-notes/billion-context/) | 0.1.219 | 上下文压缩 | 无 |
-| [dsh-context](plugin-notes/dsh-context/) | 0.101.1 | 上下文面板 | 无 |
+| [dsh-context](plugin-notes/dsh-context/) | 0.101.2 | 上下文面板 | 无 |
 | [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.37.0 | 更好的侧栏 | 无 |
 | [dsh-herdr](plugin-notes/dsh-herdr/) | 0.1.0 | Herdr 终端 | 无 |
 | [@michengai/dsh-btw](plugin-notes/@michengai/dsh-btw/) | 1.6.2 | 旁问 | 无 |
-| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.227 | 手机远程控制 | 无 |
+| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.229 | 手机远程控制 | 无 |
 
 ### 我的收藏（`indexes/favorites.json`）
 
@@ -72,7 +72,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | --- | --- | --- | --- |
 | [dshmarket](plugin-notes/dshmarket/) | 1.89.1 | 可视化插件市场 | 无 |
 | [billion-context](plugin-notes/billion-context/) | 0.1.219 | 上下文压缩 | 无 |
-| [dsh-context](plugin-notes/dsh-context/) | 0.101.1 | 上下文面板 | 无 |
+| [dsh-context](plugin-notes/dsh-context/) | 0.101.2 | 上下文面板 | 无 |
 | [dsh-prompt](plugin-notes/dsh-prompt/) | 0.4.41 | Prompt 工具箱 | 无 |
 | [dsh-plugin-zn-agent-client](plugin-notes/dsh-plugin-zn-agent-client/) | 0.4.0 | ACP 调用本机 CLI agent | [有](plugin-notes/dsh-plugin-zn-agent-client/config.patch.yml) |
 | [dsh-better-sidebar](plugin-notes/dsh-better-sidebar/) | 0.37.0 | 更好的侧栏 | 无 |
@@ -86,7 +86,7 @@ jsDelivr 的 `@main` 地址有缓存：CDN 边缘最长 12 小时（响应头 `s
 | [dsh-media-desk](plugin-notes/dsh-media-desk/) | 2.7.2 | 新媒体创作台 | 无 |
 | [dsh-obsidian-bridge](plugin-notes/dsh-obsidian-bridge/) | 0.1.18 | Obsidian 库工作台 | 无 |
 | [dsh-plugin-zn-documd](plugin-notes/dsh-plugin-zn-documd/) | 2.2.0 | Zn docu.md 预览 | 无 |
-| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.227 | 手机远程控制 | 无 |
+| [dsh-mobile-plugin](plugin-notes/dsh-mobile-plugin/) | 0.5.229 | 手机远程控制 | 无 |
 
 ## 推荐配置怎么用
 
